@@ -1,4 +1,50 @@
 export const projectsData = {
+  'pembasuhan-rosa': {
+    title: "Pembasuhan Rosa",
+    subtitle: "Cashier & Wage System for a Car Wash and Cafe",
+    description:
+      "A cashier built for one family business: motorbike wash, car wash, and a small cafe. The cashier only records sales; wages, expenses, drawer closing, and profit are calculated by the system.",
+    techs: ["Nuxt 4", "Tailwind CSS", "Supabase", "Drizzle ORM"],
+    year: "2026",
+    role: "Full Stack Developer & Product Designer",
+    impact: "Wages and drawer cash are calculated from every transaction, replacing the handwritten ledger and manual pay math",
+    problem:
+      "Washes, cafe sales, and worker pay were tracked by hand. Each worker earns 35% of the washes they handle, split with whoever worked the same vehicle, so paying out every night took a calculator and a lot of trust.",
+    solution:
+      "Built a tablet-first cashier where one transaction takes about four taps: plate, service, workers, save. The server calculates each worker's wage, records expenses from the drawer, and closes the day with a per-worker recap and a drawer count. Transactions are never deleted, only voided, and a closed day is locked.",
+    screenshots: [
+      {
+        image: "/detail/pembasuhan-rosa/cashier.webp",
+        title: "Two-Panel Cashier",
+        description:
+          "Plate, service, brand, and workers on the left; the order, payment, and change on the right. A wash and cafe items go on one receipt.",
+      },
+      {
+        image: "/detail/pembasuhan-rosa/today.webp",
+        title: "Today's Transactions & 58mm Receipt",
+        description:
+          "Every sale of the day with search and filters, voided tickets kept visible, and a receipt preview for the Bluetooth thermal printer.",
+      },
+      {
+        image: "/detail/pembasuhan-rosa/closing.webp",
+        title: "Nightly Closing",
+        description:
+          "Wages per worker are worked out from each wash, and the expected drawer cash is checked against the counted cash before the day locks.",
+      },
+      {
+        image: "/detail/pembasuhan-rosa/owner-summary.webp",
+        title: "Owner Summary",
+        description:
+          "Revenue split by wash and cafe, wages, expenses, drawer cash, most frequent vehicles, manual price changes, and voided tickets.",
+      },
+      {
+        image: "/detail/pembasuhan-rosa/profit-loss.webp",
+        title: "Profit & Loss",
+        description:
+          "Income, running costs, and equipment purchases add up to the net profit the owner actually takes home.",
+      },
+    ],
+  },
   'kasir-ok': {
     logoUrl: "/projects/kasir-ok.webp",
     width: "180",

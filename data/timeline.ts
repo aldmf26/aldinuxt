@@ -16,7 +16,8 @@ export const jobClips: Clip[] = [
 export const appClips: Clip[] = [
   { id: 'apps2024', label: '8 apps', key: 'timeline.apps2024', start: 2024, len: 0.95, href: '#code' },
   { id: 'laporku', label: 'Laporku', start: 2025, len: 0.95, slug: 'laporku' },
-  { id: 'kasir', label: 'Kasir OK', start: 2026, len: 0.95, slug: 'kasir-ok' },
+  { id: 'kasir', label: 'Kasir OK', start: 2026, len: 0.47, slug: 'kasir-ok' },
+  { id: 'rosa', label: 'Pembasuhan Rosa', start: 2026.5, len: 0.45, slug: 'pembasuhan-rosa' },
 ]
 
 // BEATS track: YouTube upload dates from data/beats.ts (year + month/12)

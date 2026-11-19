@@ -1,6 +1,18 @@
 export const projects = [
   {
     number: '01',
+    name: 'Pembasuhan Rosa',
+    shortDesc: 'Cashier for a family car wash and cafe. Every wash pays its workers automatically, and the cash drawer balances at closing.',
+    description: 'Point-of-sale for a car/motorbike wash with a cafe: plate-first checkout, automatic 35% wage split per worker, expenses, nightly drawer closing, and profit reports.',
+    stack: ['Nuxt 4', 'Tailwind', 'Supabase', 'Drizzle'],
+    image: '/detail/pembasuhan-rosa/cashier.webp',
+    slug: 'pembasuhan-rosa',
+    color: '#C2410C',
+    type: 'Car Wash / POS',
+    private: false,
+  },
+  {
+    number: '02',
     name: 'Kasir OK',
     shortDesc: 'POS for small shops that keeps selling when the internet drops. Stock, customer debt, and profit reports on one phone.',
     description: 'Installable point-of-sale PWA for Indonesian small shops: offline checkout with sync, stock warnings, customer debt with installments, and profit reports.',
@@ -13,7 +25,7 @@ export const projects = [
     private: false,
   },
   {
-    number: '02',
+    number: '03',
     name: 'Laporku',
     shortDesc: "Financial reporting app for small business owners — understand your numbers without knowing accounting.",
     description: 'Financial reporting & management app with real-time analytics and collaborative workflows for modern business accounting.',
@@ -25,7 +37,7 @@ export const projects = [
     private: false,
   },
   {
-    number: '03',
+    number: '04',
     name: 'Agrika Gatya Arum',
     shortDesc: "Premium landing page for a birdnest export company. Built to convert international buyers on first visit.",
     description: 'Premium birdnest export company landing page with elegant product showcase and international shipping integrations.',
@@ -37,7 +49,7 @@ export const projects = [
     private: false,
   },
   {
-    number: '04',
+    number: '05',
     name: 'AgaFood',
     shortDesc: "One POS system running two restaurants — Takemori (Japanese) and Soondobu (Korean) — in Banjarmasin.",
     description: 'Advanced Point of Sale system for Japanese and Korean restaurants, handling inventory, ordering, and staff management.',
@@ -49,7 +61,7 @@ export const projects = [
     private: false,
   },
   {
-    number: '05',
+    number: '06',
     name: 'JeneryMF Tools',
     shortDesc: "Tailoring measurement tools built for Jenery—faster sizing, cleaner client records, and fewer manual calculations.",
     description: 'Body measurement and pattern calculation tools used by Jenery to prepare accurate measurements before making custom clothing.',
@@ -61,7 +73,7 @@ export const projects = [
     private: false,
   },
   {
-    number: '06',
+    number: '07',
     name: 'Aldi Teori',
     shortDesc: "A knowledge base for historical figures and civilizations. Structured, searchable, built for learners.",
     description: 'Interactive history and cultural education app making learning engaging through gamification and storytelling.',
@@ -73,7 +85,7 @@ export const projects = [
     private: false,
   },
   {
-    number: '07',
+    number: '08',
     name: 'Translation App',
     shortDesc: "Indonesian ↔ Dayak language translator. Preserving a language that has almost no digital presence.",
     description: 'Indonesian-Dayak language translator preserving cultural heritage through modern web technology and community data.',
@@ -85,7 +97,7 @@ export const projects = [
     private: false,
   },
   {
-    number: '08',
+    number: '09',
     name: 'Circle English Course',
     shortDesc: "Enrollment and learning platform for an English course in Muara Teweh, Central Kalimantan.",
     description: 'Online English learning platform with interactive lessons, scheduling, and student progress tracking dashboards.',
@@ -97,7 +109,7 @@ export const projects = [
     private: false,
   },
   {
-    number: '09',
+    number: '10',
     name: 'English for Wetlands',
     shortDesc: "Bilingual wetlands vocabulary app for researchers and conservationists working in Kalimantan.",
     description: 'Specialized vocabulary app for wetlands ecology terminology, designed for university researchers and students.',

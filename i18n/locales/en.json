@@ -117,6 +117,9 @@
     "live": "View live"
   },
   "projects": {
+    "pembasuhan-rosa": {
+      "short": "Cashier for a family car wash and cafe. Every wash pays its workers automatically, and the cash drawer balances at closing."
+    },
     "laporku": {
       "short": "Financial reporting app for small business owners—understand your numbers without knowing accounting."
     },
