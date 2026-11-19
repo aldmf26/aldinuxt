@@ -1,12 +1,12 @@
 export const projects = [
   {
     number: '01',
-    name: 'Pembasuhan Rosa',
+    name: 'Carwash Muara Teweh',
     shortDesc: 'Cashier and wage calculation for a motorbike wash, car wash, and cafe.',
     description: 'Cashier and wage calculation for a motorbike wash, car wash, and cafe.',
     stack: ['Nuxt 4', 'TypeScript', 'Drizzle', 'Supabase'],
-    image: '/detail/pembasuhan-rosa/kasir.webp',
-    slug: 'pembasuhan-rosa',
+    image: '/detail/carwash-muara-teweh/kasir.webp',
+    slug: 'carwash-muara-teweh',
     color: '#C2410C',
     type: 'Car Wash / POS',
     private: false,

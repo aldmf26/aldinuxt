@@ -1,6 +1,8 @@
 export const projectsData = {
-  'pembasuhan-rosa': {
-    title: "Pembasuhan Rosa",
+  'carwash-muara-teweh': {
+    logoUrl: "/projects/carwash-muara-teweh.webp",
+    width: "120",
+    title: "Carwash Muara Teweh",
     subtitle: "Cashier and wage calculation for a motorbike wash, car wash, and cafe.",
     techs: ["Nuxt 4", "TypeScript", "Drizzle ORM", "PostgreSQL (Supabase)", "Tailwind CSS v4", "Vitest"],
     year: "2026",
@@ -23,12 +25,12 @@ export const projectsData = {
     ],
     // Real app screenshots only (not the Stitch mockups); figures with an empty image are not rendered.
     screenshots: [
-      { image: "/detail/pembasuhan-rosa/kasir.webp", title: "Cashier", description: "" },
-      { image: "/detail/pembasuhan-rosa/hari-ini.webp", title: "Today's transactions", description: "" },
-      { image: "/detail/pembasuhan-rosa/closing.webp", title: "Closing", description: "" },
-      { image: "/detail/pembasuhan-rosa/laporan-owner.webp", title: "Owner report", description: "" },
-      { image: "/detail/pembasuhan-rosa/laba-rugi.webp", title: "Profit and loss", description: "" },
-      { image: "/detail/pembasuhan-rosa/pengaturan-hp.webp", title: "Settings on phone", description: "", phone: true },
+      { image: "/detail/carwash-muara-teweh/kasir.webp", title: "Cashier", description: "" },
+      { image: "/detail/carwash-muara-teweh/hari-ini.webp", title: "Today's transactions", description: "" },
+      { image: "/detail/carwash-muara-teweh/closing.webp", title: "Closing", description: "" },
+      { image: "/detail/carwash-muara-teweh/laporan-owner.webp", title: "Owner report", description: "" },
+      { image: "/detail/carwash-muara-teweh/laba-rugi.webp", title: "Profit and loss", description: "" },
+      { image: "/detail/carwash-muara-teweh/pengaturan-hp.webp", title: "Settings on phone", description: "", phone: true },
     ],
   },
   'kasir-ok': {
