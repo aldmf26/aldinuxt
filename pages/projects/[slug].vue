@@ -47,7 +47,7 @@
 
     <section class="shots wrap">
       <template v-for="(img, i) in project.screenshots" :key="i">
-        <figure v-if="img.image" :class="{ wide: i % 3 === 0 }">
+        <figure v-if="img.image" :class="{ wide: i % 3 === 0, phone: 'phone' in img }">
           <img :src="img.image" :alt="localizedScreenshot(i, 'title', img.title)" :loading="i ? 'lazy' : 'eager'" decoding="async" width="1600" height="1000" />
           <figcaption>
             <strong>{{ localizedScreenshot(i, 'title', img.title) }}</strong>
@@ -153,6 +153,7 @@ h1 { font-size: var(--t-mega); margin-left: -0.05em; overflow-wrap: anywhere; }
 .shots:not(:has(figure)) { display: none; }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); padding-bottom: clamp(64px, 10vh, 120px); }
 .shots figure.wide { grid-column: 1 / -1; }
+.shots figure.phone img { width: auto; max-width: 100%; } /* small phone capture: natural size, not stretched */
 .shots img { width: 100%; height: auto; border-radius: var(--clip-r); border: 1px solid var(--line); }
 figcaption { margin-top: 12px; font-size: var(--t-s); color: var(--text-secondary); max-width: 60ch; }
 figcaption strong { display: block; color: var(--text-primary); margin-bottom: 2px; }
