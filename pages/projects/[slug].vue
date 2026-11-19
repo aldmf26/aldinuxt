@@ -22,6 +22,7 @@
         <div><dt>{{ $t('project.year') }}</dt><dd class="num">{{ project.year }}</dd></div>
         <div><dt>{{ $t('project.stack') }}</dt><dd>{{ project.techs.join(', ') }}</dd></div>
         <div v-if="localized('impact')"><dt>{{ $t('project.impact') }}</dt><dd>{{ localized('impact') }}</dd></div>
+        <div v-if="localized('status')"><dt>{{ $t('project.status') }}</dt><dd>{{ localized('status') }}</dd></div>
       </dl>
     </header>
 
@@ -30,20 +31,30 @@
         <h2>{{ $t('project.problem') }}</h2>
         <p>{{ localized('problem') }}</p>
       </div>
-      <div>
+      <div v-if="Array.isArray(project.solution)">
+        <h2>{{ $t('project.built') }}</h2>
+        <ul><li v-for="item in localizedList('solution')" :key="item">{{ item }}</li></ul>
+      </div>
+      <div v-else>
         <h2>{{ $t('project.outcome') }}</h2>
         <p>{{ localized('solution') }}</p>
+      </div>
+      <div v-if="'decisions' in project">
+        <h2>{{ $t('project.decisions') }}</h2>
+        <ul><li v-for="item in localizedList('decisions')" :key="item">{{ item }}</li></ul>
       </div>
     </section>
 
     <section class="shots wrap">
-      <figure v-for="(img, i) in project.screenshots" :key="i" :class="{ wide: i % 3 === 0 }">
-        <img :src="img.image" :alt="localizedScreenshot(i, 'title', img.title)" :loading="i ? 'lazy' : 'eager'" decoding="async" width="1600" height="1000" />
-        <figcaption>
-          <strong>{{ localizedScreenshot(i, 'title', img.title) }}</strong>
-          {{ localizedScreenshot(i, 'description', img.description) }}
-        </figcaption>
-      </figure>
+      <template v-for="(img, i) in project.screenshots" :key="i">
+        <figure v-if="img.image" :class="{ wide: i % 3 === 0 }">
+          <img :src="img.image" :alt="localizedScreenshot(i, 'title', img.title)" :loading="i ? 'lazy' : 'eager'" decoding="async" width="1600" height="1000" />
+          <figcaption>
+            <strong>{{ localizedScreenshot(i, 'title', img.title) }}</strong>
+            {{ localizedScreenshot(i, 'description', img.description) }}
+          </figcaption>
+        </figure>
+      </template>
     </section>
 
     <NuxtLink v-if="next" class="next wrap" :to="localePath(`/projects/${next.slug}`)">
@@ -60,7 +71,7 @@ import { FIRST_YEAR } from '~/data/timeline'
 
 const route = useRoute()
 const localePath = useLocalePath()
-const { t, te } = useI18n()
+const { t, te, tm, rt } = useI18n()
 
 const project = computed(() => {
   const slug = route.params.slug as string
@@ -93,7 +104,13 @@ const localized = (field: string) => {
   return te(key) ? t(key) : (project.value as Record<string, any>)[field]
 }
 
-const localizedScreenshot = (index: number, field: string, fallback: string) => {
+const localizedList = (field: string): string[] => {
+  const key = `projects.${route.params.slug}.${field}`
+  // te() skips the fallback locale, so EN keeps the English list in data/ instead of borrowing ID's
+  return te(`${key}.0`) ? (tm(key) as unknown[]).map(m => rt(m as string)) : (project.value as Record<string, any>)[field]
+}
+
+const localizedScreenshot =(index: number, field: string, fallback: string) => {
   const key = `projects.${route.params.slug}.screenshots.${index}.${field}`
   return te(key) ? t(key) : fallback
 }
@@ -131,7 +148,9 @@ h1 { font-size: var(--t-mega); margin-left: -0.05em; overflow-wrap: anywhere; }
 .meta dd { font-size: var(--t-s); font-weight: 600; }
 .story { display: grid; grid-template-columns: 1fr 1fr; gap: 32px clamp(32px, 6vw, 96px); padding-block: clamp(48px, 8vh, 96px); }
 .story h2 { font: 800 var(--t-l)/1 var(--font-display); font-variation-settings: 'wdth' 112; letter-spacing: -0.03em; margin-bottom: 16px; }
-.story p { color: var(--text-secondary); max-width: 60ch; }
+.story p, .story ul { color: var(--text-secondary); max-width: 60ch; }
+.story ul { display: grid; gap: 8px; padding-left: 1.1em; list-style: disc; }
+.shots:not(:has(figure)) { display: none; }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); padding-bottom: clamp(64px, 10vh, 120px); }
 .shots figure.wide { grid-column: 1 / -1; }
 .shots img { width: 100%; height: auto; border-radius: var(--clip-r); border: 1px solid var(--line); }

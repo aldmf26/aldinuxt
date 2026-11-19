@@ -114,11 +114,14 @@
     "solution": "Solution",
     "outcome": "The Outcome",
     "more": "Next project",
-    "live": "View live"
+    "live": "View live",
+    "status": "Status",
+    "built": "What I built",
+    "decisions": "Technical decisions"
   },
   "projects": {
     "pembasuhan-rosa": {
-      "short": "Cashier for a family car wash and cafe. Every wash pays its workers automatically, and the cash drawer balances at closing."
+      "short": "Cashier and wage calculation for a motorbike wash, car wash, and cafe."
     },
     "laporku": {
       "short": "Financial reporting app for small business owners—understand your numbers without knowing accounting."

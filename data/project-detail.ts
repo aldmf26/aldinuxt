@@ -1,48 +1,32 @@
 export const projectsData = {
   'pembasuhan-rosa': {
     title: "Pembasuhan Rosa",
-    subtitle: "Cashier & Wage System for a Car Wash and Cafe",
-    description:
-      "A cashier built for one family business: motorbike wash, car wash, and a small cafe. The cashier only records sales; wages, expenses, drawer closing, and profit are calculated by the system.",
-    techs: ["Nuxt 4", "Tailwind CSS", "Supabase", "Drizzle ORM"],
+    subtitle: "Cashier and wage calculation for a motorbike wash, car wash, and cafe.",
+    techs: ["Nuxt 4", "TypeScript", "Drizzle ORM", "PostgreSQL (Supabase)", "Tailwind CSS v4", "Vitest"],
     year: "2026",
-    role: "Full Stack Developer & Product Designer",
-    impact: "Wages and drawer cash are calculated from every transaction, replacing the handwritten ledger and manual pay math",
+    role: "Full-stack (design & code)",
+    status: "In daily use",
     problem:
-      "Washes, cafe sales, and worker pay were tracked by hand. Each worker earns 35% of the washes they handle, split with whoever worked the same vehicle, so paying out every night took a calculator and a lot of trust.",
-    solution:
-      "Built a tablet-first cashier where one transaction takes about four taps: plate, service, workers, save. The server calculates each worker's wage, records expenses from the drawer, and closes the day with a per-worker recap and a drawer count. Transactions are never deleted, only voided, and a closed day is locked.",
+      "Washes, cafe sales, and wages were kept in a notebook. Each night, the 35% wage per wash was split per worker by hand.",
+    solution: [
+      "Cashier screen for tablet and phone: plate, service, workers, cafe items, save.",
+      "Server calculates wages and drawer cash from every transaction.",
+      "Daily closing: wages per worker, drawer difference, then the date locks.",
+      "Staff cafe purchases can come out of that day's wages.",
+      "58mm receipts via Bluetooth thermal printer (Web Bluetooth + ESC/POS).",
+      "Owner reports: summary, wages, profit and loss, customers, Excel export.",
+    ],
+    decisions: [
+      "All money math is one tested module of pure functions; wages stored as unrounded 2-decimal numerics.",
+      "Transactions are idempotent (browser-generated ID), nothing is deleted, closed days cannot change.",
+      "Traced Vercel 504s to Supabase's transaction-mode pooler stalling under stacked queries; moved to session pooler.",
+    ],
+    // Real app screenshots only (not the Stitch mockups); figures with an empty image are not rendered.
     screenshots: [
-      {
-        image: "/detail/pembasuhan-rosa/cashier.webp",
-        title: "Two-Panel Cashier",
-        description:
-          "Plate, service, brand, and workers on the left; the order, payment, and change on the right. A wash and cafe items go on one receipt.",
-      },
-      {
-        image: "/detail/pembasuhan-rosa/today.webp",
-        title: "Today's Transactions & 58mm Receipt",
-        description:
-          "Every sale of the day with search and filters, voided tickets kept visible, and a receipt preview for the Bluetooth thermal printer.",
-      },
-      {
-        image: "/detail/pembasuhan-rosa/closing.webp",
-        title: "Nightly Closing",
-        description:
-          "Wages per worker are worked out from each wash, and the expected drawer cash is checked against the counted cash before the day locks.",
-      },
-      {
-        image: "/detail/pembasuhan-rosa/owner-summary.webp",
-        title: "Owner Summary",
-        description:
-          "Revenue split by wash and cafe, wages, expenses, drawer cash, most frequent vehicles, manual price changes, and voided tickets.",
-      },
-      {
-        image: "/detail/pembasuhan-rosa/profit-loss.webp",
-        title: "Profit & Loss",
-        description:
-          "Income, running costs, and equipment purchases add up to the net profit the owner actually takes home.",
-      },
+      { image: "/detail/pembasuhan-rosa/kasir.webp", title: "Cashier", description: "" },
+      { image: "/detail/pembasuhan-rosa/hari-ini.webp", title: "Today's transactions", description: "" },
+      { image: "", title: "Closing", description: "" }, // TODO: /detail/pembasuhan-rosa/closing.webp
+      { image: "/detail/pembasuhan-rosa/laporan-owner.webp", title: "Owner report", description: "" },
     ],
   },
   'kasir-ok': {

@@ -114,37 +114,43 @@
     "solution": "Solusi",
     "outcome": "Hasil",
     "more": "Proyek berikutnya",
-    "live": "Lihat live"
+    "live": "Lihat live",
+    "status": "Status",
+    "built": "Yang saya bangun",
+    "decisions": "Keputusan teknis"
   },
   "projects": {
     "pembasuhan-rosa": {
-      "short": "Kasir untuk usaha cuci motor, cuci mobil, dan cafe keluarga. Upah pekerja terhitung otomatis dari tiap cucian, uang laci cocok saat closing.",
-      "subtitle": "Sistem Kasir & Upah untuk Usaha Cuci Kendaraan dan Cafe",
-      "description": "Kasir yang dibuat untuk satu usaha keluarga: cuci motor, cuci mobil, dan cafe kecil. Kasir cukup mencatat; upah, pengeluaran, closing laci, dan laba dihitung sistem.",
-      "problem": "Cucian, penjualan cafe, dan upah pekerja dicatat manual. Tiap pekerja dapat 35% dari cucian yang dia kerjakan, dibagi rata dengan rekan di kendaraan yang sama, jadi bayar upah tiap malam butuh kalkulator dan banyak kepercayaan.",
-      "solution": "Kasir untuk tablet mendatar, satu transaksi sekitar empat ketukan: plat, layanan, pekerja, simpan. Server menghitung upah tiap pekerja, mencatat pengeluaran dari laci, dan menutup hari dengan rekap per karyawan serta hitung uang laci. Transaksi tidak bisa dihapus, hanya dibatalkan, dan hari yang sudah closing terkunci.",
-      "role": "Full Stack Developer & Product Designer",
-      "impact": "Upah dan uang laci terhitung dari setiap transaksi, menggantikan buku catatan dan hitungan gaji manual",
+      "short": "Kasir dan hitung upah untuk usaha cuci motor, cuci mobil, dan cafe.",
+      "subtitle": "Kasir dan hitung upah untuk usaha cuci motor, cuci mobil, dan cafe.",
+      "role": "Full-stack (desain & kode)",
+      "status": "Dipakai harian",
+      "problem": "Cuci, penjualan cafe, dan upah karyawan dicatat di buku. Upah 35% dari harga cuci dibagi per pekerja, dihitung tangan tiap malam.",
+      "solution": [
+        "Layar kasir untuk tablet/HP: plat, layanan, pekerja, item cafe, simpan.",
+        "Upah dan uang laci dihitung server dari setiap transaksi.",
+        "Closing harian: rekap upah per karyawan, selisih laci, lalu tanggal terkunci.",
+        "Belanja cafe karyawan bisa dipotong dari upah hari itu.",
+        "Struk 58mm lewat printer thermal Bluetooth (Web Bluetooth + ESC/POS).",
+        "Laporan owner: ringkasan, upah, laba rugi, pelanggan, ekspor Excel."
+      ],
+      "decisions": [
+        "Semua hitungan uang di satu modul fungsi murni yang dites; upah disimpan numeric 2 desimal tanpa pembulatan.",
+        "Transaksi idempoten (ID dari browser), tidak ada hapus data, hari yang sudah closing tidak bisa diubah.",
+        "Error 504 di Vercel ditelusuri ke pooler Supabase mode transaction yang macet saat query bertumpuk; pindah ke session pooler."
+      ],
       "screenshots": [
         {
-          "title": "Kasir Dua Panel",
-          "description": "Plat, layanan, merk, dan pekerja di kiri; pesanan, pembayaran, dan kembalian di kanan. Cuci dan cafe masuk satu struk."
+          "title": "Kasir"
         },
         {
-          "title": "Transaksi Hari Ini & Struk 58mm",
-          "description": "Semua transaksi hari ini dengan pencarian dan filter, tiket batal tetap terlihat, dan pratinjau struk untuk printer thermal Bluetooth."
+          "title": "Transaksi hari ini"
         },
         {
-          "title": "Closing Malam",
-          "description": "Upah tiap pekerja dihitung dari setiap cucian, lalu uang laci seharusnya dicocokkan dengan uang fisik sebelum hari dikunci."
+          "title": "Closing"
         },
         {
-          "title": "Ringkasan Pemilik",
-          "description": "Pendapatan cuci dan cafe, upah, pengeluaran, uang laci, kendaraan paling sering, perubahan harga manual, dan tiket batal."
-        },
-        {
-          "title": "Laba Rugi",
-          "description": "Pendapatan, beban rutin, dan belanja peralatan dirangkum jadi laba bersih yang benar-benar diterima pemilik."
+          "title": "Laporan owner"
         }
       ]
     },
