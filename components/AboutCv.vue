@@ -1,6 +1,9 @@
 <template>
   <section id="about" class="about wrap">
-    <p class="statement display">{{ $t('about.statement') }}</p>
+    <div class="top">
+      <p class="statement display">{{ $t('about.statement') }}</p>
+      <HalftonePortrait class="portrait" />
+    </div>
 
     <div class="cols">
       <dl class="facts">
@@ -42,7 +45,9 @@ const facts = [
 
 <style scoped>
 .about { padding-block: clamp(96px, 16vh, 200px) clamp(64px, 10vh, 120px); display: grid; gap: clamp(40px, 7vw, 96px); }
+.top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px clamp(32px, 6vw, 96px); align-items: center; }
 .statement { font-size: var(--t-xl); max-width: 16ch; line-height: 0.95; }
+.portrait { max-width: 440px; justify-self: end; }
 .cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px clamp(32px, 6vw, 96px); align-items: start; }
 .facts { display: grid; border-top: 1px solid var(--line); }
 .facts div { display: grid; grid-template-columns: 9rem 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
@@ -52,7 +57,8 @@ const facts = [
 .cv p { font-size: var(--t-m); line-height: 1.35; color: var(--text-secondary); }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 760px) {
-  .cols { grid-template-columns: 1fr; }
+  .cols, .top { grid-template-columns: 1fr; }
+  .portrait { justify-self: start; max-width: 320px; }
   .facts div { grid-template-columns: 6.5rem 1fr; }
   .btns .btn { flex: 1 1 100%; }
 }

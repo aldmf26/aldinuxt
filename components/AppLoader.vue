@@ -62,7 +62,7 @@ async function finish() {
   position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; pointer-events: none;
   animation: bail 0s 3.5s forwards; /* safety: if scripts never run, the page still shows */
 }
-:global(html.seen) .loader { display: none; } /* seen this session: no loader, not even for a frame */
+:global(html.seen .loader) { display: none; } /* seen this session: no loader, not even for a frame */
 @keyframes bail { to { visibility: hidden; } }
 .half { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--bg-primary); }
 .half.top { top: 0; border-bottom: 1px solid var(--line); }
