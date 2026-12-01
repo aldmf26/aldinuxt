@@ -164,7 +164,7 @@ h1 { font-size: var(--t-mega); margin-left: -0.05em; overflow-wrap: anywhere; }
 .shots:not(:has(figure)) { display: none; }
 /* a deck of cards: each screenshot sticks a little lower than the last, so the stack's edges show */
 .shots { display: grid; gap: 14vh; padding-bottom: clamp(64px, 10vh, 120px); }
-.shots figure { position: sticky; top: calc(var(--bar-h) + 20px + var(--i) * 14px); padding-bottom: 12px; background: var(--bg-primary); }
+.shots figure { position: sticky; top: calc(var(--bar-h) + 20px + var(--i) * 14px); padding-bottom: 12px; background: var(--bg-primary); will-change: transform, opacity; }
 .shots img {
   display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100svh - var(--bar-h) - 150px);
   border-radius: var(--clip-r); border: 1px solid var(--line);

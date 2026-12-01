@@ -82,6 +82,7 @@ useScrollFx(root, ({ gsap }) => {
 .name {
   font-size: clamp(3rem, 13.4cqi, 15rem);
   margin-left: -0.05em; display: grid;
+  will-change: transform, opacity; /* scrubbed on scroll: keep it on its own layer, no re-raster per frame */
 }
 .w { display: block; overflow: hidden; padding-bottom: 0.06em; }
 .w > span { display: block; }

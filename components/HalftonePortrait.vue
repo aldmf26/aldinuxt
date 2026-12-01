@@ -3,13 +3,13 @@
 </template>
 
 <script setup lang="ts">
-// aldi.png as an LED dot matrix: dots kick on the beat, scatter from the cursor in the accent colour, then settle.
-import { BPM } from '~/data/timeline'
-
+// aldi.png as an LED dot matrix. The dots are painted once into a bitmap; each frame only blits it and
+// redraws the few dots the cursor knocked loose (in the accent colour). Nothing runs while it is at rest.
+// The beat pulse is a CSS animation on the canvas, so it costs the compositor, not the main thread.
 const cv = ref<HTMLCanvasElement>()
 let raf = 0
-let io: IntersectionObserver | undefined
 let ro: ResizeObserver | undefined
+let mo: MutationObserver | undefined
 
 onMounted(() => {
   const canvas = cv.value!
@@ -19,6 +19,8 @@ onMounted(() => {
   type Dot = { hx: number, hy: number, x: number, y: number, r: number, vx: number, vy: number }
   let dots: Dot[] = []
   let lum: number[] = []
+  let still: HTMLCanvasElement | undefined // every dot at home, in the ink colour
+  let accent = ''
   const mouse = { x: -1e4, y: -1e4 }
 
   const img = new Image()
@@ -26,18 +28,33 @@ onMounted(() => {
 
   // grid positions depend on the canvas size; brightness is sampled once
   function build() {
-    const size = Math.round(canvas.clientWidth * devicePixelRatio)
+    const size = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2))
     if (!size || !lum.length) return
     canvas.width = canvas.height = size
     const cell = size / N
     dots = []
     lum.forEach((l, i) => {
-      const r = (1 - l) * cell * 0.6
-      if (r < cell * 0.1) return // near-white background stays empty
+      const r = (1 - l) * cell * 0.5 // max diameter = one cell, so a dot's home square never touches a neighbour
+      if (r < cell * 0.08) return // near-white background stays empty
       const hx = ((i % N) + 0.5) * cell, hy = (Math.floor(i / N) + 0.5) * cell
       dots.push({ hx, hy, x: hx, y: hy, r, vx: 0, vy: 0 })
     })
-    if (reduce) draw(0)
+    paintStill()
+  }
+
+  // re-run when the theme or accent changes
+  function paintStill() {
+    if (!dots.length) return
+    const style = getComputedStyle(canvas)
+    accent = style.getPropertyValue('--accent').trim()
+    still ??= document.createElement('canvas')
+    still.width = still.height = canvas.width
+    const s = still.getContext('2d')!
+    s.fillStyle = style.color
+    s.beginPath()
+    for (const d of dots) { s.moveTo(d.hx + d.r, d.hy); s.arc(d.hx, d.hy, d.r, 0, Math.PI * 2) }
+    s.fill()
+    frame()
   }
 
   img.onload = () => {
@@ -50,50 +67,60 @@ onMounted(() => {
     build()
   }
 
-  function draw(t: number) {
-    const style = getComputedStyle(canvas) // follows the theme and the accent picker
-    const ink = style.color, accent = style.getPropertyValue('--accent').trim()
-    const beat = reduce ? 0 : Math.pow(1 - ((t / 1000) * (BPM / 60)) % 1, 4) // kick on every beat, then decay
+  // one physics + paint step; returns whether anything is still moving
+  function frame() {
+    if (!still) return false
     const R = canvas.width * 0.14
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    const loose: Dot[] = []
     for (const d of dots) {
-      if (!reduce) {
-        const dx = d.x - mouse.x, dy = d.y - mouse.y, dist = Math.hypot(dx, dy)
-        if (dist < R && dist > 0) { const f = (1 - dist / R) * 6; d.vx += (dx / dist) * f; d.vy += (dy / dist) * f }
+      const dx = d.x - mouse.x, dy = d.y - mouse.y, dist = Math.hypot(dx, dy)
+      if (dist < R && dist > 0) { const f = (1 - dist / R) * 6; d.vx += (dx / dist) * f; d.vy += (dy / dist) * f }
+      if (d.vx || d.vy || d.x !== d.hx || d.y !== d.hy) {
         d.vx = (d.vx + (d.hx - d.x) * 0.06) * 0.82
         d.vy = (d.vy + (d.hy - d.y) * 0.06) * 0.82
         d.x += d.vx; d.y += d.vy
+        if (Math.abs(d.vx) + Math.abs(d.vy) < 0.02 && Math.abs(d.x - d.hx) + Math.abs(d.y - d.hy) < 0.3) { d.x = d.hx; d.y = d.hy; d.vx = d.vy = 0 }
+        else loose.push(d)
       }
-      ctx.fillStyle = Math.hypot(d.x - d.hx, d.y - d.hy) > 4 ? accent : ink
+    }
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    ctx.drawImage(still, 0, 0)
+    if (loose.length) {
+      for (const d of loose) ctx.clearRect(d.hx - d.r - 1, d.hy - d.r - 1, d.r * 2 + 2, d.r * 2 + 2) // lift it off its home spot
+      ctx.fillStyle = accent
       ctx.beginPath()
-      ctx.arc(d.x, d.y, Math.max(0.4, d.r * (1 + beat * 0.25)), 0, Math.PI * 2)
+      for (const d of loose) { ctx.moveTo(d.x + d.r, d.y); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2) }
       ctx.fill()
     }
+    return loose.length > 0
   }
 
-  const loop = (t: number) => { draw(t); raf = requestAnimationFrame(loop) }
+  const loop = () => { raf = frame() || mouse.x > -1e4 ? requestAnimationFrame(loop) : 0 }
+  const wake = () => { if (!raf) raf = requestAnimationFrame(loop) }
 
   if (!reduce) {
     canvas.addEventListener('pointermove', (e) => {
-      const r = canvas.getBoundingClientRect()
-      mouse.x = (e.clientX - r.left) * devicePixelRatio
-      mouse.y = (e.clientY - r.top) * devicePixelRatio
+      const r = canvas.getBoundingClientRect(), k = canvas.width / r.width
+      mouse.x = (e.clientX - r.left) * k
+      mouse.y = (e.clientY - r.top) * k
+      wake()
     })
     canvas.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4 })
-    // only animate while on screen
-    io = new IntersectionObserver(([e]) => {
-      cancelAnimationFrame(raf)
-      if (e.isIntersecting) raf = requestAnimationFrame(loop)
-    })
-    io.observe(canvas)
   }
   ro = new ResizeObserver(build)
   ro.observe(canvas)
+  mo = new MutationObserver(paintStill)
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-side', 'data-accent'] })
 })
 
-onBeforeUnmount(() => { cancelAnimationFrame(raf); io?.disconnect(); ro?.disconnect() })
+onBeforeUnmount(() => { cancelAnimationFrame(raf); ro?.disconnect(); mo?.disconnect() })
 </script>
 
 <style scoped>
-.halftone { display: block; width: 100%; aspect-ratio: 1; color: var(--text-primary); touch-action: pan-y; }
+.halftone {
+  display: block; width: 100%; aspect-ratio: 1; color: var(--text-primary); touch-action: pan-y;
+  animation: kick calc(60s / 140) ease-out infinite; /* 140 BPM, same clock as the hero count-in */
+}
+@keyframes kick { 0% { scale: 1.025; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .halftone { animation: none; } }
 </style>
