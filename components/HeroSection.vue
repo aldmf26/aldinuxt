@@ -54,6 +54,13 @@ onMounted(async () => {
   }, root.value)
 })
 onBeforeUnmount(() => ctx?.revert())
+
+// scrolling away fades the track out: the name shrinks toward the transport bar, the rest lifts off first
+useScrollFx(root, ({ gsap }) => {
+  const st = { trigger: root.value, start: 'top top', end: 'bottom top', scrub: true }
+  gsap.to('.name', { scale: 0.55, yPercent: -18, opacity: 0, transformOrigin: '0% 100%', ease: 'none', scrollTrigger: st })
+  gsap.to(['.under', '.meta', '.count'], { yPercent: -60, opacity: 0, ease: 'none', scrollTrigger: { ...st, end: '60% top' } })
+})
 </script>
 
 <style scoped>

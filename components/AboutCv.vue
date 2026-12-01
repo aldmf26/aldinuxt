@@ -1,7 +1,7 @@
 <template>
-  <section id="about" class="about wrap">
+  <section id="about" ref="root" class="about wrap">
     <div class="top">
-      <p class="statement display">{{ $t('about.statement') }}</p>
+      <p class="statement display"><template v-for="(w, i) in words" :key="i"><span class="word">{{ w }}</span>{{ ' ' }}</template></p>
       <HalftonePortrait class="portrait" />
     </div>
 
@@ -30,7 +30,15 @@
 <script setup lang="ts">
 import { cvPdf, type CvLang } from '~/data/cv'
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
+const words = computed(() => t('about.statement').split(' '))
+const root = ref<HTMLElement>()
+
+// the statement lights up word by word as you read down; the dates count in like a DAW counter
+useScrollFx(root, (fx) => {
+  fx.gsap.from('.word', { opacity: 0.15, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.statement', start: 'top 85%', end: 'bottom 45%', scrub: true } })
+  countUp(fx, '.facts dt')
+})
 const localePath = useLocalePath()
 const lang = computed(() => (locale.value === 'en' ? 'en' : 'id') as CvLang)
 

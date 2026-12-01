@@ -45,9 +45,9 @@
       </div>
     </section>
 
-    <section class="shots wrap">
+    <section ref="shots" class="shots wrap">
       <template v-for="(img, i) in project.screenshots" :key="i">
-        <figure v-if="img.image" :class="{ wide: i % 3 === 0, phone: 'phone' in img }">
+        <figure v-if="img.image" :class="{ phone: 'phone' in img }" :style="{ '--i': i }">
           <img :src="img.image" :alt="localizedScreenshot(i, 'title', img.title)" :loading="i ? 'lazy' : 'eager'" decoding="async" width="1600" height="1000" />
           <figcaption>
             <strong>{{ localizedScreenshot(i, 'title', img.title) }}</strong>
@@ -127,6 +127,17 @@ const next = computed(() => {
   return list[(i + 1) % list.length]
 })
 
+// screenshots stack like tracks: each one tilts in over the last, the covered one sinks back
+const shots = ref<HTMLElement>()
+useScrollFx(shots, ({ gsap }) => {
+  const figs = gsap.utils.toArray<HTMLElement>('figure')
+  figs.forEach((fig, i) => {
+    gsap.from(fig, { rotationX: -14, yPercent: 12, transformPerspective: 1400, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'top 55%', scrub: true } })
+    const nextFig = figs[i + 1]
+    if (nextFig) gsap.to(fig, { scale: 0.92, opacity: 0.35, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: nextFig, start: 'top 85%', end: 'top 30%', scrub: true } })
+  })
+})
+
 useHead({
   title: project.value ? `${project.value.title} · Aldi Fahrizaldi` : 'Project Not Found',
   meta: [
@@ -151,10 +162,13 @@ h1 { font-size: var(--t-mega); margin-left: -0.05em; overflow-wrap: anywhere; }
 .story p, .story ul { color: var(--text-secondary); max-width: 60ch; }
 .story ul { display: grid; gap: 8px; padding-left: 1.1em; list-style: disc; }
 .shots:not(:has(figure)) { display: none; }
-.shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 48px); padding-bottom: clamp(64px, 10vh, 120px); }
-.shots figure.wide { grid-column: 1 / -1; }
-.shots figure.phone img { width: auto; max-width: 100%; } /* small phone capture: natural size, not stretched */
-.shots img { width: 100%; height: auto; border-radius: var(--clip-r); border: 1px solid var(--line); }
+/* a deck of cards: each screenshot sticks a little lower than the last, so the stack's edges show */
+.shots { display: grid; gap: 14vh; padding-bottom: clamp(64px, 10vh, 120px); }
+.shots figure { position: sticky; top: calc(var(--bar-h) + 20px + var(--i) * 14px); padding-bottom: 12px; background: var(--bg-primary); }
+.shots img {
+  display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100svh - var(--bar-h) - 150px);
+  border-radius: var(--clip-r); border: 1px solid var(--line);
+}
 figcaption { margin-top: 12px; font-size: var(--t-s); color: var(--text-secondary); max-width: 60ch; }
 figcaption strong { display: block; color: var(--text-primary); margin-bottom: 2px; }
 .next {
@@ -171,6 +185,6 @@ figcaption strong { display: block; color: var(--text-primary); margin-bottom: 2
 .next:hover .next-name { translate: 16px 0; }
 @media (max-width: 760px) {
   .meta { grid-template-columns: 1fr 1fr; }
-  .story, .shots { grid-template-columns: 1fr; }
+  .story { grid-template-columns: 1fr; }
 }
 </style>

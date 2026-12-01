@@ -107,6 +107,7 @@ onMounted(async () => {
     start: 'top top',
     end: () => '+=' + innerHeight * 2.4,
     pin: stage.value,
+    refreshPriority: 1, // measure the pin first so triggers below it include its spacing
     scrub: true,
     invalidateOnRefresh: true,
     onUpdate: self => { progress.value = 0.02 + self.progress * 0.977 },

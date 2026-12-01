@@ -1,5 +1,5 @@
 <template>
-  <section id="code" class="code wrap">
+  <section id="code" ref="root" class="code wrap">
     <header class="sec-head">
       <p class="track-tag"><i />MIXER · APPS</p>
       <h2 class="display">{{ $t('works.title') }}</h2>
@@ -67,6 +67,13 @@ const short = (p: (typeof rows)[number]) => (te(`projects.${p.slug}.short`) ? t(
 
 // phones: the strip snapped to the left edge goes on the display; tapping another strip selects it first
 const desk = ref<HTMLOListElement>()
+const root = ref<HTMLElement>()
+
+// heading rises in; every channel's meter faders up from silence as the desk scrolls in
+useScrollFx(root, (fx) => {
+  maskReveal(fx, '.sec-head h2')
+  fx.gsap.from('.meter', { scaleY: 0, transformOrigin: '50% 100%', duration: 0.9, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: '.desk', start: 'top 80%' } })
+})
 let io: IntersectionObserver | undefined
 onMounted(() => {
   if (!desk.value || !matchMedia('(max-width: 760px)').matches) return

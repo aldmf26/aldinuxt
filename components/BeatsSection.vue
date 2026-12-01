@@ -1,6 +1,6 @@
 <template>
   <section id="beats" class="beats wrap" :style="{ '--beat': `${60 / (cur.bpm || 120)}s` }">
-    <header class="sec-head">
+    <header ref="head" class="sec-head">
       <p class="track-tag beat"><i />BEATS · FL STUDIO</p>
       <h2 class="display">{{ $t('music.title') }}</h2>
       <p>{{ $t('music.description') }}</p>
@@ -118,6 +118,8 @@
 import { beats as myBeats, southGun } from '~/data/beats'
 
 const YT_CHANNEL = 'https://www.youtube.com/@ALdMFbeat'
+const head = ref<HTMLElement>()
+useScrollFx(head, fx => maskReveal(fx, 'h2'))
 const FIRST = 6 // own beats listed before 'see all'
 const { accentHex } = useSide()
 const { t } = useI18n()

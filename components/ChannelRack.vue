@@ -1,6 +1,6 @@
 <template>
   <section id="rack" class="rack wrap">
-    <header class="sec-head">
+    <header ref="head" class="sec-head">
       <p class="track-tag"><i />CHANNEL RACK</p>
       <h2 class="display">{{ $t('rack.title') }}</h2>
       <p>{{ $t(`rack.hint.${tab}${touch ? 'Touch' : ''}`) }}</p>
@@ -35,6 +35,8 @@
 
 <script setup lang="ts">
 const TABS = ['keys', 'pads'] as const
+const head = ref<HTMLElement>()
+useScrollFx(head, fx => maskReveal(fx, 'h2'))
 type Tab = (typeof TABS)[number]
 
 const { side } = useSide()

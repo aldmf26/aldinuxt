@@ -1,5 +1,5 @@
 <template>
-  <footer id="contact" class="end">
+  <footer id="contact" ref="root" class="end">
     <div class="wrap">
       <p class="marker num"><i />{{ $t('contact.marker') }}</p>
       <h2 class="title display">{{ $t('contact.title') }}</h2>
@@ -24,6 +24,13 @@
 const WA = 'https://wa.me/6289541311053'
 const EMAIL = 'aldimf26@gmail.com'
 const year = new Date().getFullYear()
+const root = ref()
+
+// outro: the title rises in, the giant name zooms out to fit as the page runs out
+useScrollFx(root, (fx) => {
+  maskReveal(fx, '.title')
+  fx.gsap.from('.big', { scale: 1.6, opacity: 0.2, transformOrigin: '0% 100%', ease: 'none', scrollTrigger: { trigger: '.big', start: 'top bottom', end: 'bottom bottom', scrub: true } })
+})
 const SOCIAL = [
   { label: 'YouTube', url: 'https://www.youtube.com/@ALdMFbeat' },
   { label: 'Instagram', url: 'https://www.instagram.com/aldiiimf' },
