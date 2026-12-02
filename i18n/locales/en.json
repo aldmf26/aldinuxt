@@ -83,7 +83,25 @@
     "location": "Location",
     "backTop": "Back to top",
     "marker": "END OF SONG",
-    "colophon": "Set in Archivo and Martian Mono"
+    "colophon": "Set in Archivo and Martian Mono",
+    "ask": {
+      "pos": {
+        "label": "POS app",
+        "msg": "Hi Aldi, I would like to ask about a point-of-sale app for my business."
+      },
+      "web": {
+        "label": "Website",
+        "msg": "Hi Aldi, I would like to ask about building a website."
+      },
+      "beat": {
+        "label": "Custom beat",
+        "msg": "Hi Aldi, I would like to order a custom beat."
+      }
+    },
+    "greet": "Hi! What are we building?",
+    "compose": "Tell me what you need…",
+    "send": "Send",
+    "orEmail": "or email"
   },
   "music": {
     "ghost": "BEATS",

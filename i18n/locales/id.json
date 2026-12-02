@@ -83,7 +83,25 @@
     "location": "Lokasi",
     "backTop": "Kembali ke atas",
     "marker": "AKHIR LAGU",
-    "colophon": "Huruf: Archivo dan Martian Mono"
+    "colophon": "Huruf: Archivo dan Martian Mono",
+    "ask": {
+      "pos": {
+        "label": "Aplikasi kasir",
+        "msg": "Halo Aldi, saya mau tanya soal aplikasi kasir untuk usaha saya."
+      },
+      "web": {
+        "label": "Website",
+        "msg": "Halo Aldi, saya mau tanya soal pembuatan website."
+      },
+      "beat": {
+        "label": "Beat custom",
+        "msg": "Halo Aldi, saya mau pesan beat custom."
+      }
+    },
+    "greet": "Halo! Mau bikin apa?",
+    "compose": "Tulis kebutuhanmu…",
+    "send": "Kirim",
+    "orEmail": "atau email"
   },
   "music": {
     "ghost": "MUSIK",

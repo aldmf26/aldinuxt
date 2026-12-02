@@ -13,6 +13,7 @@
         <template v-if="!loaded || (!cur.yt && !cur.sc && !cur.src)">
           <img class="cover" :src="cover(cur)" :alt="cur.judul" width="480" height="360" />
           <span class="tint" aria-hidden="true" />
+          <span class="shade" aria-hidden="true" />
         </template>
         <div v-if="loaded && cur.yt" id="yt-deck" class="yt" />
         <iframe
@@ -330,9 +331,17 @@ onBeforeUnmount(() => { io?.disconnect(); destroy() })
 @keyframes dock-in { from { translate: 0 40px; opacity: 0; } }
 /* .deck isolates its glow; lift it while docked so the floating video sits above later sections */
 .deck:has(.screen.docked) { z-index: 91; }
-.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); animation: breathe calc(var(--beat) * 4) ease-in-out infinite; }
+.cover {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.25);
+  animation: breathe calc(var(--beat) * 4) ease-in-out infinite; transition: filter 0.6s var(--ease);
+}
 @keyframes breathe { 50% { scale: 1.03; } } /* idle: the cover breathes on the bar */
-.tint { position: absolute; inset: 0; background: var(--clip-beat); mix-blend-mode: multiply; opacity: 0.7; }
+/* duotone in the visitor's accent: highlights take the accent (multiply), shadows lift to the page colour (lighten) */
+.tint, .shade { position: absolute; inset: 0; transition: opacity 0.6s var(--ease); }
+.tint { background: var(--accent); mix-blend-mode: multiply; }
+.shade { background: var(--bg-primary); mix-blend-mode: lighten; }
+.deck:hover .cover, .deck:focus-within .cover { filter: none; }
+.deck:hover :is(.tint, .shade), .deck:focus-within :is(.tint, .shade) { opacity: 0; }
 .screen :deep(iframe), .yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .local { position: absolute; left: 12px; right: 12px; bottom: 12px; width: calc(100% - 24px); }
 
