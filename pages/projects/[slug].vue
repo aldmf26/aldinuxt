@@ -48,7 +48,7 @@
     <section ref="shots" class="shots wrap">
       <template v-for="(img, i) in project.screenshots" :key="i">
         <figure v-if="img.image" :class="{ phone: 'phone' in img }" :style="{ '--i': i }">
-          <img :src="img.image" :alt="localizedScreenshot(i, 'title', img.title)" :loading="i ? 'lazy' : 'eager'" decoding="async" width="1600" height="1000" />
+          <img class="zoomable" :src="img.image" :alt="localizedScreenshot(i, 'title', img.title)" :loading="i ? 'lazy' : 'eager'" decoding="async" width="1600" height="1000" role="button" tabindex="0" @click="openShot(img.image, localizedScreenshot(i, 'title', img.title))" @keydown.enter.prevent="openShot(img.image, localizedScreenshot(i, 'title', img.title))" />
           <figcaption>
             <strong>{{ localizedScreenshot(i, 'title', img.title) }}</strong>
             {{ localizedScreenshot(i, 'description', img.description) }}
@@ -56,6 +56,24 @@
         </figure>
       </template>
     </section>
+
+    <Teleport to="body">
+      <div v-if="isOpen" class="lightbox" @click.self="onBackdrop" @wheel.prevent="onWheel">
+        <button type="button" class="lb-close" aria-label="Close" @click="closeShot">×</button>
+        <img
+          :src="zoom.src"
+          :alt="zoom.alt"
+          draggable="false"
+          :style="{ transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})`, cursor: zoom.scale > 1 ? 'grab' : 'zoom-in' }"
+          @pointerdown="onPointerDown"
+          @pointermove="onPointerMove"
+          @pointerup="onPointerUp"
+          @pointercancel="onPointerUp"
+          @dblclick="toggleZoom"
+        />
+        <p class="lb-hint">{{ zoom.scale > 1 ? '' : 'Cubit / scroll untuk zoom · Esc untuk tutup' }}</p>
+      </div>
+    </Teleport>
 
     <NuxtLink v-if="next" class="next wrap" :to="localePath(`/projects/${next.slug}`)">
       <span class="track-tag"><i />{{ $t('project.more') }}</span>
@@ -144,6 +162,69 @@ useHead({
     { name: 'description', content: project.value?.subtitle || '' },
   ],
 })
+
+// full-width screenshot viewer: click to open, pinch or wheel to zoom, double tap to toggle, Esc or backdrop to close
+const zoom = reactive({ src: '', alt: '', scale: 1, x: 0, y: 0 })
+const isOpen = computed(() => zoom.src !== '')
+const pointers = new Map<number, { x: number; y: number }>()
+let pinchDist = 0
+let pinchScale = 1
+let lastTap = 0
+
+function openShot(src: string, alt: string) {
+  Object.assign(zoom, { src, alt, scale: 1, x: 0, y: 0 })
+  document.body.style.overflow = 'hidden'
+}
+function closeShot() {
+  zoom.src = ''
+  pointers.clear()
+  document.body.style.overflow = ''
+}
+function setScale(next: number) {
+  zoom.scale = Math.min(5, Math.max(1, next))
+  if (zoom.scale === 1) { zoom.x = 0; zoom.y = 0; return }
+  const maxX = ((zoom.scale - 1) * window.innerWidth) / 2
+  const maxY = ((zoom.scale - 1) * window.innerHeight) / 2
+  zoom.x = Math.min(maxX, Math.max(-maxX, zoom.x))
+  zoom.y = Math.min(maxY, Math.max(-maxY, zoom.y))
+}
+function toggleZoom() { setScale(zoom.scale > 1 ? 1 : 2.5) }
+function onBackdrop() { if (zoom.scale === 1) closeShot() }
+function onWheel(e: WheelEvent) { setScale(zoom.scale * (e.deltaY < 0 ? 1.15 : 0.87)) }
+function onPointerDown(e: PointerEvent) {
+  try { (e.target as HTMLElement).setPointerCapture(e.pointerId) } catch { /* synthetic pointer: no capture */ }
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()]
+    pinchDist = Math.hypot(a.x - b.x, a.y - b.y)
+    pinchScale = zoom.scale
+  }
+}
+function onPointerMove(e: PointerEvent) {
+  const prev = pointers.get(e.pointerId)
+  if (!prev) return
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+  if (pointers.size === 2 && pinchDist > 0) {
+    const [a, b] = [...pointers.values()]
+    setScale(pinchScale * (Math.hypot(a.x - b.x, a.y - b.y) / pinchDist))
+  } else if (pointers.size === 1 && zoom.scale > 1) {
+    zoom.x += e.clientX - prev.x
+    zoom.y += e.clientY - prev.y
+    setScale(zoom.scale)
+  }
+}
+function onPointerUp(e: PointerEvent) {
+  pointers.delete(e.pointerId)
+  if (pointers.size < 2) pinchDist = 0
+  if (e.type === 'pointerup' && e.pointerType === 'touch' && pointers.size === 0) {
+    const now = Date.now()
+    if (now - lastTap < 300) toggleZoom()
+    lastTap = now
+  }
+}
+function onKey(e: KeyboardEvent) { if (e.key === 'Escape' && isOpen.value) closeShot() }
+onMounted(() => window.addEventListener('keydown', onKey))
+onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); document.body.style.overflow = '' })
 </script>
 
 <style scoped>
@@ -187,4 +268,11 @@ figcaption strong { display: block; color: var(--text-primary); margin-bottom: 2
   .meta { grid-template-columns: 1fr 1fr; }
   .story { grid-template-columns: 1fr; }
 }
+
+.zoomable { cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(8, 8, 8, 0.94); display: grid; place-items: center; overflow: hidden; touch-action: none; overscroll-behavior: contain; }
+.lightbox img { max-width: 100vw; max-height: 100vh; width: auto; height: auto; object-fit: contain; transform-origin: center; user-select: none; -webkit-user-drag: none; touch-action: none; }
+.lb-close { position: fixed; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; z-index: 1; }
+.lb-close:hover { background: rgba(255, 255, 255, 0.28); }
+.lb-hint { position: fixed; bottom: 14px; left: 0; right: 0; text-align: center; color: #fff; font: 500 12px/1 var(--font-mono); opacity: 0.6; pointer-events: none; }
 </style>
