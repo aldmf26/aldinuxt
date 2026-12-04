@@ -462,6 +462,11 @@ export const projectsData = {
     ],
     screenshots: [
       {
+        image: "/detail/pembukuan-agrilaras/dashboard.png",
+        title: "Dashboard",
+        description: "Farm summary for the period: population, feed use per house, and cost of production at a glance. Dummy data for illustration.",
+      },
+      {
         image: "/detail/pembukuan-agrilaras/laporan-layer.png",
         title: "Layer performance",
         description: "HD, FCR, mortality, and Profit-B per house, with HD and FCR per week. Dummy data for illustration.",
