@@ -151,7 +151,7 @@ useHead({
 .logos { display: flex; gap: 12px; }
 .logos:not(:has(img)) { display: none; } /* every logo failed to load (e.g. a dead external host) */
 .logos img { height: 56px; width: auto; padding: 8px 12px; background: #fff; border-radius: var(--clip-r); }
-h1 { font-size: var(--t-mega); margin-left: -0.05em; overflow-wrap: anywhere; }
+h1 { font-size: clamp(2.6rem, 0.6rem + 9vw, 13.5rem); margin-left: -0.05em; overflow-wrap: normal; word-break: normal; }
 .lede-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; }
 .lede { font-size: var(--t-m); line-height: 1.35; max-width: 38rem; }
 .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 32px; padding-top: 20px; border-top: 1px solid var(--line); }
@@ -181,7 +181,7 @@ figcaption strong { display: block; color: var(--text-primary); margin-bottom: 2
 }
 .next:hover::before, .next:focus-visible::before { clip-path: inset(0 0 0 0); }
 .next:hover, .next:focus-visible { color: var(--clip-code-ink); }
-.next-name { font-size: var(--t-xl); transition: translate 0.6s var(--ease); }
+.next-name { font-size: var(--t-xl); overflow-wrap: normal; word-break: normal; transition: translate 0.6s var(--ease); }
 .next:hover .next-name { translate: 16px 0; }
 @media (max-width: 760px) {
   .meta { grid-template-columns: 1fr 1fr; }
