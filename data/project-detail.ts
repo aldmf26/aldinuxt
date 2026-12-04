@@ -391,4 +391,125 @@ export const projectsData = {
       },
     ],
   },
+  'kandang-ayam': {
+    title: "Kandang Layer Farm",
+    subtitle: "Daily house entry for a layer farm: egg income, chicken sales and deaths, feed plan, and stock.",
+    techs: ["Laravel 10", "MySQL", "Alpine.js", "Tailwind CSS", "Excel export"],
+    year: "2023",
+    role: "Full-stack developer, now maintaining the codebase",
+    impact: "Daily feed, medicine, and egg entries update population, feed stock, and egg stock on the same screen",
+    problem:
+      "Each house kept its own notes for feed, medicine, and eggs. Warehouse stock was counted at the end of the month, so the numbers were always late.",
+    solution: [
+      "Daily entry per house: population, feed in kg per house, medicine, vaccine, and egg output.",
+      "Population adjusts for deaths, culls, and sales up to the entry date.",
+      "Feed and egg stock move automatically from each entry, with a stock check before saving.",
+      "Egg sales by grade, with stock left after each sale.",
+      "Today's egg income per house, with eggs sold at the day's price.",
+      "Chicken sales and deaths recorded per house, so population and income stay in step.",
+      "Feed plan per house: grams per bird, morning and evening split, and stock left after the plan.",
+      "Printable feed weighing sheet per house for the crew.",
+      "Warehouse opname, stock transfers, and a history of corrections.",
+    ],
+    decisions: [
+      "Corrections check a snapshot first: if stock changed after the form opened, the save is rejected.",
+      "Feed stock cannot go negative on the entry date or any later date.",
+      "A daily entry, its stock movement, and its journal line save in one transaction; a failure rolls everything back.",
+    ],
+    screenshots: [
+      {
+        image: "/detail/kandang-ayam/dashboard.png",
+        title: "Farm overview",
+        description: "Population, daily egg output, feed left, and feed use per house. Dummy data for illustration.",
+      },
+      {
+        image: "/detail/kandang-ayam/stok-telur.png",
+        title: "Egg stock and sales",
+        description: "Egg stock movements, sales by grade, and the stock left after each sale. Dummy data for illustration.",
+      },
+      {
+        image: "/detail/kandang-ayam/pendapatan-harian.png",
+        title: "Egg income per house today",
+        description: "Egg income per house with chicken sales and deaths, so each house closes the day with its own numbers. Dummy data for illustration.",
+      },
+      {
+        image: "/detail/kandang-ayam/perencanaan-pakan.png",
+        title: "Feed plan",
+        description: "Grams per bird and the morning and evening split per house, plus stock left after the plan and a warning when a feed runs low. Dummy data for illustration.",
+      },
+    ],
+  },
+  'pembukuan-agrilaras': {
+    title: "Pembukuan Agrilaras",
+    subtitle: "Bookkeeping for a layer farm company: layer performance, month-end cost of production, and the journal behind them.",
+    techs: ["Laravel 10", "MySQL", "Alpine.js", "Tailwind CSS", "Excel export"],
+    year: "2023",
+    role: "Full-stack developer, now maintaining the codebase",
+    impact: "Layer performance per house (HD, FCR, mortality, profit) and month-end HPP, read from the same journal as the books",
+    problem:
+      "Layer performance and cost of production lived in separate sheets. Profit per house was calculated by hand, and the accounts rarely agreed with the farm records.",
+    solution: [
+      "Layer report per house: population at start and end, culling percentage, egg output, HD %, and FCR.",
+      "HD and FCR per week, so a drop in production shows up in the week it happens.",
+      "Profit-B per house, with profit per kg of eggs after feed, medicine, vaccine, labor, overhead, and depreciation.",
+      "Month-end cost of production split into components, with HPP per egg and per kg.",
+      "Journal entries for each cost and sale, so the books and the farm report use the same figures.",
+    ],
+    decisions: [
+      "Profit-B is calculated from journal accounts, so the report and the books cannot disagree.",
+      "Cost shares are split per house by feed use and population, not by hand.",
+      "Closed months do not change; a correction posts to the open month.",
+    ],
+    screenshots: [
+      {
+        image: "/detail/pembukuan-agrilaras/laporan-layer.png",
+        title: "Layer performance",
+        description: "HD, FCR, mortality, and Profit-B per house, with HD and FCR per week. Dummy data for illustration.",
+      },
+      {
+        image: "/detail/pembukuan-agrilaras/laporan-bulanan.png",
+        title: "Month-end HPP",
+        description: "Cost of production per component, HPP per egg and per kg, and feed stock from opening to closing. Dummy data for illustration.",
+      },
+    ],
+  },
+  'poma-jurnal': {
+    title: "POMA Accounting",
+    subtitle: "One accounting system for several companies, with a journal flow similar to Accurate.",
+    techs: ["Laravel 13", "PHP 8.3", "MySQL", "Tailwind CSS v4", "Vite", "DOMPDF", "OpenSpout"],
+    year: "2026",
+    role: "Full-stack developer, product and accounting flow",
+    impact: "One login for several companies, with journal entries created from purchases, petty cash, and sales",
+    problem:
+      "Each company kept its books in separate files. Payables, petty cash, and bank transfers were copied into the journal by hand, so month-end reconciliation was slow.",
+    solution: [
+      "Multi-company: switch the active company from the sidebar. Each company has its own suppliers, items, and chart of accounts.",
+      "Petty cash, A/P notes, payments, and bank transfers each post a journal entry automatically.",
+      "Every journal entry balances debit and credit before it saves.",
+      "A/P aging, profit and loss, and the general ledger read from the same journal, so the reports match.",
+      "Excel import for master data, with templates.",
+    ],
+    decisions: [
+      "The journal is the single source for reports, so no report is built from a separate copy of the numbers.",
+      "Shared suppliers and items are removed only from the active company, never from the others.",
+      "Access per role is set per menu in Role & Access.",
+    ],
+    screenshots: [
+      {
+        image: "/detail/poma-jurnal/jurnal.png",
+        title: "General journal",
+        description: "Every entry balances debit and credit. Entries from A/P notes and petty cash appear here automatically. Dummy data for illustration.",
+      },
+      {
+        image: "/detail/poma-jurnal/perusahaan.png",
+        title: "One login, several companies",
+        description: "Profit and loss for the active company, with a summary of every company under the same login. Dummy data for illustration.",
+      },
+      {
+        image: "/detail/poma-jurnal/ap-aging.png",
+        title: "A/P aging",
+        description: "Payables per vendor, grouped by how long they are overdue. Dummy data for illustration.",
+      },
+    ],
+  },
 } as const;
