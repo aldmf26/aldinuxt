@@ -4,7 +4,9 @@
     "accent": "Accent colour",
     "skip": "Skip to content",
     "label": "Main",
-    "code": "Code"
+    "code": "Code",
+    "back": "Back",
+    "toTop": "Back to top"
   },
   "hero": {
     "code": "Code",

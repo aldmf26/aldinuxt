@@ -1,6 +1,7 @@
 <template>
   <article class="cv wrap" :lang="lang">
     <header class="cv-top">
+      <BackButton class="no-print" />
       <p class="track-tag no-print"><i />{{ $t('cv.tag') }}</p>
       <h1 class="display cv-name">{{ c.name }}</h1>
       <p class="cv-headline">{{ c.headline }}</p>

@@ -167,6 +167,10 @@ const slot = ref<HTMLElement>()
 const offscreen = ref(false)
 const closed = ref(false)
 const docked = computed(() => loaded.value && offscreen.value && !closed.value)
+// shared with BackToTop: while the floating player is up, the top button moves to the other side
+const miniDocked = useState('miniDocked', () => false)
+watch(docked, v => { miniDocked.value = v }, { immediate: true })
+onBeforeUnmount(() => { miniDocked.value = false })
 let io: IntersectionObserver | undefined
 function toDeck() {
   const lenis = useNuxtApp().$lenis as any

@@ -4,7 +4,9 @@
     "accent": "Warna aksen",
     "skip": "Langsung ke konten",
     "label": "Utama",
-    "code": "Kode"
+    "code": "Kode",
+    "back": "Kembali",
+    "toTop": "Kembali ke atas"
   },
   "hero": {
     "code": "Kode",

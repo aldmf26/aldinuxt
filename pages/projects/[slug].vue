@@ -1,6 +1,7 @@
 <template>
   <article v-if="project" class="case">
     <header class="case-hero wrap">
+      <BackButton class="case-back" />
       <p class="track-tag"><i />APPS · BAR {{ String(Number(project.year) - FIRST_YEAR + 1).padStart(2, '0') }} · {{ project.year }}</p>
       <div v-if="projectLogos.length" class="logos">
         <img

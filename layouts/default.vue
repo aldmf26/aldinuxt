@@ -4,6 +4,7 @@
     <AppLoader />
     <PageCurtain />
     <Nav />
+    <BackToTop />
     <main id="main" tabindex="-1">
       <slot />
     </main>
