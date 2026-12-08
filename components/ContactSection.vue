@@ -7,7 +7,8 @@
 
         <!-- the outro is a chat: type (or tap a suggestion), send, and WhatsApp opens with that message -->
         <form class="chat" @submit.prevent="send">
-          <p class="who num"><i />ALDI · ONLINE</p>
+          <!-- honest label: no live presence, the message goes to WhatsApp -->
+          <p class="who num"><i />{{ $t('contact.via') }}</p>
           <p class="bubble">{{ $t('contact.greet') }}</p>
           <div class="asks">
             <button v-for="s in ASKS" :key="s" type="button" @click="pick(s)">{{ $t(`contact.ask.${s}.label`) }}</button>
@@ -80,7 +81,7 @@ const SOCIAL = [
   background: color-mix(in oklab, var(--text-primary) 5%, var(--bg-primary)); border: 1px solid var(--line);
 }
 .who { display: flex; align-items: center; gap: 8px; font-size: var(--t-xs); color: var(--text-secondary); }
-.who i { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 8px #3ddc84; }
+.who i { width: 8px; height: 8px; border-radius: 50%; background: #25d366; } /* WhatsApp green, no glow: not a live "online" light */
 .bubble {
   justify-self: start; max-width: 85%; padding: 10px 14px; border-radius: 14px 14px 14px 4px;
   background: color-mix(in oklab, var(--text-primary) 10%, var(--bg-primary)); font-size: var(--t-body);

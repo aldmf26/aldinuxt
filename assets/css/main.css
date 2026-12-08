@@ -112,13 +112,20 @@ img { max-width: 100%; display: block; }
   clip-path: inset(0 100% 0 0); transition: clip-path 0.45s var(--ease);
 }
 .btn span { transition: translate 0.45s var(--ease); }
-.btn:hover::before, .btn:focus-visible::before { clip-path: inset(0 0 0 0); }
-.btn:hover, .btn:focus-visible { color: var(--bg-primary); }
-.btn:hover span, .btn:focus-visible span { translate: 4px 0; }
+.btn:focus-visible::before { clip-path: inset(0 0 0 0); }
+.btn:focus-visible { color: var(--bg-primary); }
+.btn:focus-visible span { translate: 4px 0; }
+/* hover only on real pointers: on touch, a tap leaves :hover stuck and the label slid right */
+@media (hover: hover) {
+  .btn:hover::before { clip-path: inset(0 0 0 0); }
+  .btn:hover { color: var(--bg-primary); }
+  .btn:hover span { translate: 4px 0; }
+  .btn-primary:hover { color: var(--bg-primary); border-color: var(--text-primary); }
+}
 .btn:active { scale: 0.98; }
 .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .btn-primary::before { background: var(--text-primary); }
-.btn-primary:hover, .btn-primary:focus-visible { color: var(--bg-primary); border-color: var(--text-primary); }
+.btn-primary:focus-visible { color: var(--bg-primary); border-color: var(--text-primary); }
 .btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 
 /* inline links keep their underline at rest */

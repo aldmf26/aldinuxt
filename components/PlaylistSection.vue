@@ -11,7 +11,8 @@
         <div class="row markers" aria-hidden="true">
           <div class="hd" />
           <div class="lane">
-            <span v-for="m in markers" :key="m.year" class="marker" :style="{ left: pct(m.year) + '%' }">{{ $t(m.key) }}</span>
+            <!-- alternate rows: neighbouring years (2020, 2021) would overlap on one line -->
+            <span v-for="(m, i) in markers" :key="m.year" class="marker" :class="{ up: i % 2 }" :style="{ left: pct(m.year) + '%' }">{{ $t(m.key) }}</span>
           </div>
         </div>
 
@@ -41,7 +42,8 @@
               v-for="c in t.clips"
               :key="c.id"
               class="clip"
-              :class="{ live: live.includes(c), played: year >= c.start + c.len }"
+              :class="{ live: live.includes(c), played: year >= c.start + c.len, narrow: c.len < 0.8 }"
+              :title="nameOf(c)"
               :style="{ left: pct(c.start) + '%', width: (c.len / BARS) * 100 + '%' }"
             >
               <NuxtLink v-if="hrefOf(c)" :to="hrefOf(c)"><span>{{ nameOf(c) }}</span></NuxtLink>
@@ -59,7 +61,10 @@
         <div v-for="t in tracks" :key="t.id" class="now-clip" :class="t.kind">
           <span class="lbl"><i />{{ t.name }}</span>
           <NuxtLink v-if="now[t.id] && hrefOf(now[t.id]!)" class="now-name" :to="hrefOf(now[t.id]!)!">{{ nameOf(now[t.id]!) }}<span aria-hidden="true"> ↗</span></NuxtLink>
-          <span v-else class="now-name">{{ now[t.id] ? nameOf(now[t.id]!) : $t('timeline.rest') }}</span>
+          <span v-else-if="now[t.id]" class="now-name">{{ nameOf(now[t.id]!) }}</span>
+          <!-- nothing yet on this track: name what comes next instead of an empty "rest" -->
+          <span v-else-if="next[t.id]" class="now-name soon">{{ nameOf(next[t.id]!) }} <small class="num">{{ $t('timeline.from', { year: Math.floor(next[t.id]!.start) }) }}</small></span>
+          <span v-else class="now-name">{{ $t('timeline.rest') }}</span>
         </div>
       </div>
     </div>
@@ -85,6 +90,7 @@ const tracks = [
 const nameOf = (c: Clip) => (c.key ? t(c.key) : c.label)
 const hrefOf = (c: Clip) => (c.slug ? localePath(`/projects/${c.slug}`) : c.href?.startsWith('#') ? localePath('/') + c.href : c.href ? localePath(c.href) : undefined)
 const live = computed(() => tracks.map(tr => clipAt(tr.clips, year.value)).filter(Boolean))
+const next = computed(() => Object.fromEntries(tracks.map(tr => [tr.id, tr.clips.find(c => c.start > year.value)])) as Record<string, Clip | undefined>)
 const now = computed(() => Object.fromEntries(tracks.map(tr => [tr.id, clipNear(tr.clips, year.value)])) as Record<string, Clip | undefined>)
 
 // Solo a track: the other one dims, and the channel rack below follows (dev keyboard / producer pads)
@@ -157,7 +163,8 @@ const beat = `${(60 / BPM).toFixed(3)}s`
 .solo[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .track.muted .lane { opacity: 0.25; }
 
-.markers .lane { height: 22px; }
+.markers .lane { height: 40px; }
+.marker.up { bottom: 18px; }
 .marker {
   position: absolute; bottom: 0; translate: 0 0; white-space: nowrap;
   font-size: var(--t-xs); color: var(--text-secondary); padding-left: 8px; border-left: 1px solid var(--accent);
@@ -188,6 +195,18 @@ const beat = `${(60 / BPM).toFixed(3)}s`
 .clip.played > *::before, .clip.live > *::before, .clip a:hover::before, .clip a:focus-visible::before { clip-path: inset(0 0 0 0); }
 .clip.played > *, .clip.live > *, .clip a:hover, .clip a:focus-visible { color: var(--clip-code-ink); }
 .beat .clip.played > *, .beat .clip.live > * { color: var(--clip-beat-ink); }
+/* too narrow for its name (a few months): the name floats above on hover, focus, or while the playhead is on it */
+.clip.narrow > * { overflow: visible; }
+.clip.narrow span {
+  position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 2; white-space: nowrap;
+  padding: 3px 7px; border-radius: 4px; font-size: var(--t-xs);
+  background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--line);
+  opacity: 0; translate: 0 4px; transition: opacity 0.2s, translate 0.2s var(--ease); pointer-events: none;
+}
+.clip.narrow:last-child span { left: auto; right: 0; }
+.clip.narrow:hover span, .clip.narrow:focus-within span, .clip.narrow.live span { opacity: 1; translate: 0 0; }
+.now-name.soon { color: var(--text-secondary); }
+.now-name small { font: 400 var(--t-xs)/1 var(--font-mono); letter-spacing: 0; vertical-align: middle; }
 .clip.live { animation: pulse v-bind(beat) ease-out infinite; } /* idle: the live clip breathes on the beat */
 @keyframes pulse { 0% { scale: 1 1.06; } 35% { scale: 1 1; } }
 
@@ -213,8 +232,10 @@ const beat = `${(60 / BPM).toFixed(3)}s`
 .lbl i { width: 14px; height: 8px; border-radius: 2px; background: var(--clip-code); }
 .beat .lbl i { background: var(--clip-beat); }
 .now-name {
-  font: 800 var(--t-l)/1 var(--font-display); font-variation-settings: 'wdth' 112; letter-spacing: -0.03em;
-  text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font: 800 clamp(1.15rem, 0.7rem + 1.4vw, 2rem)/1.05 var(--font-display); font-variation-settings: 'wdth' 112; letter-spacing: -0.03em;
+  text-decoration: none; text-wrap: balance;
+  /* up to two lines, never a cut-off "Walet, re…" */
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
 }
 a.now-name:hover { color: var(--accent-text); }
 

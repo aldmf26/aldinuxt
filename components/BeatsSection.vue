@@ -1,7 +1,6 @@
 <template>
   <section id="beats" class="beats wrap" :style="{ '--beat': `${60 / (cur.bpm || 120)}s` }">
     <header ref="head" class="sec-head">
-      <p class="track-tag beat"><i />BEATS · FL STUDIO</p>
       <h2 class="display">{{ $t('music.title') }}</h2>
       <p>{{ $t('music.description') }}</p>
     </header>
@@ -190,7 +189,8 @@ function wave(seed: string) {
   return Array.from({ length: 64 }, (_, i) => {
     h = Math.imul(h ^ (h >>> 13), 1274126177)
     const env = Math.sin((i / 63) * Math.PI) * 0.6 + 0.4
-    return 2 + ((h >>> 0) % 1000) / 1000 * 16 * env
+    // rounded: Math.sin differs in the last digit between Node and the browser, which broke hydration
+    return Math.round((2 + ((h >>> 0) % 1000) / 1000 * 16 * env) * 100) / 100
   })
 }
 
@@ -300,7 +300,10 @@ onMounted(async () => {
     if (res.ok) raw.value = await res.json()
   } catch {}
 })
-onBeforeUnmount(() => { io?.disconnect(); destroy() })
+// the hero's "play newest beat" button
+const onPlayRequest = (e: Event) => load((e as CustomEvent<number>).detail ?? 0)
+onMounted(() => window.addEventListener('beats:play', onPlayRequest))
+onBeforeUnmount(() => { io?.disconnect(); destroy(); window.removeEventListener('beats:play', onPlayRequest) })
 </script>
 
 <style scoped>
@@ -336,10 +339,11 @@ onBeforeUnmount(() => { io?.disconnect(); destroy() })
   animation: breathe calc(var(--beat) * 4) ease-in-out infinite; transition: filter 0.6s var(--ease);
 }
 @keyframes breathe { 50% { scale: 1.03; } } /* idle: the cover breathes on the bar */
-/* duotone in the visitor's accent: highlights take the accent (multiply), shadows lift to the page colour (lighten) */
+/* duotone in the visitor's accent: highlights take the accent (multiply), shadows lift to a dark accent (lighten).
+   Not the page colour: on the light themes that washed the whole cover out to a blank box. */
 .tint, .shade { position: absolute; inset: 0; transition: opacity 0.6s var(--ease); }
 .tint { background: var(--accent); mix-blend-mode: multiply; }
-.shade { background: var(--bg-primary); mix-blend-mode: lighten; }
+.shade { background: color-mix(in oklab, var(--accent) 28%, #000); mix-blend-mode: lighten; }
 .deck:hover .cover, .deck:focus-within .cover { filter: none; }
 .deck:hover :is(.tint, .shade), .deck:focus-within :is(.tint, .shade) { opacity: 0; }
 .screen :deep(iframe), .yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -360,7 +364,8 @@ onBeforeUnmount(() => { io?.disconnect(); destroy() })
   background: transparent; color: var(--text-primary); transition: scale 0.3s var(--ease), background-color 0.2s, color 0.2s;
 }
 .ctl svg { width: 18px; height: 18px; fill: currentColor; }
-.ctl:hover, .ctl:focus-visible { scale: 1.08; background: var(--text-primary); color: var(--bg-primary); }
+.ctl:focus-visible { scale: 1.08; background: var(--text-primary); color: var(--bg-primary); }
+@media (hover: hover) { .ctl:hover { scale: 1.08; background: var(--text-primary); color: var(--bg-primary); } }
 .ctl:active { scale: 0.95; }
 .ctl.main { width: 56px; height: 56px; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .ctl.main svg { width: 22px; height: 22px; }
@@ -393,7 +398,8 @@ onBeforeUnmount(() => { io?.disconnect(); destroy() })
 .row.on .r-type, .row.on .r-bpm, .row.on .r-year, .row.on .no { color: var(--clip-beat-ink); }
 .no, .r-bpm, .r-year { font-size: var(--t-xs); color: var(--text-secondary); }
 .r-title { font: 800 var(--t-m)/1.1 var(--font-display); font-variation-settings: 'wdth' 112; letter-spacing: -0.02em; transition: translate 0.45s var(--ease); }
-.row:hover .r-title, .row.on .r-title { translate: 6px 0; }
+.row.on .r-title { translate: 6px 0; }
+@media (hover: hover) { .row:hover .r-title { translate: 6px 0; } } /* a tap on touch must not leave the title shifted */
 .r-type { font-size: var(--t-s); color: var(--text-secondary); }
 .eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; opacity: 0; }
 .eq i { width: 3px; height: 100%; background: currentColor; transform-origin: bottom; scale: 1 0.3; }

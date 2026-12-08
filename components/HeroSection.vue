@@ -21,14 +21,27 @@
 
     <dl class="meta">
       <div><dt>{{ $t('hero.base') }}</dt><dd>Banjarmasin, ID</dd></div>
-      <div><dt><i class="dot code" />{{ $t('hero.code') }}</dt><dd>Laravel · Nuxt · MySQL</dd></div>
-      <div><dt><i class="dot beat" />{{ $t('hero.sound') }}</dt><dd>FL Studio · rap · trap · remix</dd></div>
+      <!-- proof on the first screen: the newest shipped app and the newest beat, one tap each -->
+      <div>
+        <dt><i class="dot code" />{{ $t('hero.code') }}</dt><dd>Laravel · Nuxt · MySQL</dd>
+        <dd class="latest"><NuxtLink :to="localePath(`/projects/${latestApp.slug}`)">{{ $t('hero.latest') }}: {{ latestApp.name }} ↗</NuxtLink></dd>
+      </div>
+      <div>
+        <dt><i class="dot beat" />{{ $t('hero.sound') }}</dt><dd>FL Studio · rap · trap · remix</dd>
+        <dd class="latest"><button type="button" :aria-label="`${$t('music.play')}: ${latestBeat.judul}`" @click="playLatest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>{{ latestBeat.judul }}</button></dd>
+      </div>
     </dl>
   </section>
 </template>
 
 <script setup lang="ts">
+import { projects } from '~/data/project'
+import { southGun } from '~/data/beats'
+
 const WA = 'https://wa.me/6289541311053'
+const localePath = useLocalePath()
+const latestApp = projects[0] // data/project.ts lists newest first
+const latestBeat = southGun[0] // index 0 of the beats deck too (South Gun goes first there)
 const root = ref<HTMLElement>()
 let ctx: { revert: () => void } | undefined
 
@@ -38,6 +51,15 @@ function play() {
   if (!el) return
   const lenis = useNuxtApp().$lenis as any
   lenis ? lenis.scrollTo(el, { duration: 1.2 }) : el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+}
+
+// glide to the deck and start the newest beat there (BeatsSection listens)
+function playLatest() {
+  const el = document.getElementById('beats')
+  if (!el) return
+  const lenis = useNuxtApp().$lenis as any
+  lenis ? lenis.scrollTo(el, { duration: 1.2 }) : el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  window.dispatchEvent(new CustomEvent('beats:play', { detail: 0 }))
 }
 
 const loaderDone = useState('loaderDone', () => false)
@@ -97,6 +119,13 @@ useScrollFx(root, ({ gsap }) => {
 }
 .meta dt { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font: 400 var(--t-xs)/1.6 var(--font-mono); }
 .meta dd { font-weight: 600; }
+.meta .latest { margin-top: 6px; font-weight: 500; }
+.latest a, .latest button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: var(--accent-text); text-decoration: none;
+}
+.latest a:hover, .latest button:hover, .latest a:focus-visible, .latest button:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.latest svg { width: 12px; height: 12px; fill: currentColor; }
 .dot { width: 14px; height: 8px; border-radius: 2px; background: var(--clip-code); }
 .dot.beat { background: var(--clip-beat); }
 

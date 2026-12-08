@@ -71,7 +71,10 @@ onBeforeUnmount(() => { off(); unhook() })
 .bar { display: block; height: 100%; background: var(--clip-code); } /* scale set by GSAP only; the curtain is hidden between transitions */
 .bar:nth-child(even) { background: var(--clip-beat); }
 .cmd {
-  position: absolute; left: 50%; top: 50%; translate: -50% -50%; white-space: nowrap;
+  /* centred with auto margins, not translate: translate % was resolved against a different box and pushed the label right */
+  position: absolute; inset: 0; margin: auto; height: max-content; top: 50%; translate: 0 -50%;
+  /* long paths wrap inside the screen: a nowrap line wider than a phone was cut off on both sides */
+  width: max-content; max-width: calc(100% - 32px); white-space: normal; overflow-wrap: anywhere; line-height: 1.5; text-align: left;
   padding: 12px 18px; border-radius: var(--clip-r); background: var(--bg-primary); color: var(--text-primary);
   font-size: clamp(0.8rem, 0.7rem + 0.5vw, 1.05rem); opacity: 0;
 }

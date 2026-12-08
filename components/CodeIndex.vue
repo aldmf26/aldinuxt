@@ -1,7 +1,6 @@
 <template>
   <section id="code" ref="root" class="code wrap">
     <header class="sec-head">
-      <p class="track-tag"><i />MIXER · APPS</p>
       <h2 class="display">{{ $t('works.title') }}</h2>
       <p>{{ $t('works.description') }}</p>
     </header>
@@ -147,9 +146,10 @@ function pick(i: number, e: MouseEvent) {
 @keyframes meter { 0% { scale: 1 calc(var(--lvl) * 0.55); } 60% { scale: 1 calc(var(--lvl) * 0.35); } }
 @keyframes meter-hot { 0% { scale: 1 0.98; } 60% { scale: 1 0.6; } }
 
+/* long names wrap into a second vertical line instead of being cut off ("POMA Accounting", "English for Wetlands") */
 .name {
-  writing-mode: vertical-rl; rotate: 180deg; max-height: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: end;
-  font: 800 clamp(1.05rem, 0.8rem + 0.8vw, 1.5rem)/1 var(--font-display); font-variation-settings: 'wdth' 112; letter-spacing: -0.02em;
+  writing-mode: vertical-rl; rotate: 180deg; max-height: 100%; text-align: end; text-wrap: balance;
+  font: 800 clamp(0.95rem, 0.75rem + 0.55vw, 1.3rem)/1.02 var(--font-display); font-variation-settings: 'wdth' 100; letter-spacing: -0.02em;
 }
 .year { font-size: var(--t-xs); color: var(--accent-text); }
 

@@ -33,6 +33,8 @@ export function countUp({ gsap }: ScrollFx, targets: gsap.TweenTarget, from = 0.
     const text = el.textContent ?? ''
     const nums = text.match(/\d+/g)?.map(Number)
     if (!nums) continue
+    // years are dates, not counters: scaling "2017" down reads as "1714"; they stay put
+    if (nums.some(n => n >= 1000)) continue
     const p = { t: from }
     const render = () => { let i = 0; el.textContent = text.replace(/\d+/g, () => String(Math.round(nums[i++] * p.t))) }
     el.setAttribute('aria-label', text) // screen readers get the final value only
