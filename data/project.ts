@@ -27,7 +27,7 @@ export const projects = [
   {
     number: '03',
     name: 'Laporku',
-    shortDesc: "Financial reporting app for small business owners — understand your numbers without knowing accounting.",
+    shortDesc: "Financial reporting app for small business owners, to understand your numbers without knowing accounting.",
     description: 'Financial reporting & management app with real-time analytics and collaborative workflows for modern business accounting.',
     stack: ['Nuxt JS', 'Nuxt UI', 'Supabase'],
     image: '/projects/laporku.webp',
@@ -51,7 +51,7 @@ export const projects = [
   {
     number: '05',
     name: 'AgaFood',
-    shortDesc: "One POS system running two restaurants — Takemori (Japanese) and Soondobu (Korean) — in Banjarmasin.",
+    shortDesc: "One POS system running two restaurants, Takemori (Japanese) and Soondobu (Korean), in Banjarmasin.",
     description: 'Advanced Point of Sale system for Japanese and Korean restaurants, handling inventory, ordering, and staff management.',
     stack: ['Laravel', 'Livewire', 'Alpine JS'],
     image: '/projects/resto1.webp',
@@ -63,7 +63,7 @@ export const projects = [
   {
     number: '06',
     name: 'JeneryMF Tools',
-    shortDesc: "Tailoring measurement tools built for Jenery—faster sizing, cleaner client records, and fewer manual calculations.",
+    shortDesc: "Tailoring measurement tools built for Jenery: faster sizing, cleaner client records, and fewer manual calculations.",
     description: 'Body measurement and pattern calculation tools used by Jenery to prepare accurate measurements before making custom clothing.',
     stack: ['Nuxt JS', 'Nuxt UI', 'Supabase'],
     image: '/projects/jenerymf.webp',

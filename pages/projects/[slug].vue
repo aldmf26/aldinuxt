@@ -10,7 +10,7 @@
           :src="logo"
           :alt="projectLogos.length > 1 ? `${project.title} brand ${index + 1}` : `${project.title} logo`"
           @error="($event.target as HTMLImageElement).remove()"
-          :width="logoSize[logo]?.[0]"
+          :width="logoSize[logo]?.[0] ?? 56"
           :height="logoSize[logo]?.[1] ?? 56"
         />
       </div>

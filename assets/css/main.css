@@ -84,7 +84,7 @@ a { color: inherit; }
 
 /* touch screens: text links and nav links get a comfortable tap height (WCAG 2.5.8) */
 @media (pointer: coarse) {
-  .link { display: inline-block; padding-block: 6px; }
+  .link { display: inline-block; padding-block: 9px; } /* a tap target of at least 24px even on one line */
   .transport .links a { min-height: 44px; display: inline-flex; align-items: center; }
 }
 img { max-width: 100%; display: block; }

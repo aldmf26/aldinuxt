@@ -35,9 +35,17 @@ onMounted(async () => {
   if (!el) return
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
-  renderer.shadowMap.enabled = true
+  // cheaper frames: no MSAA on dense screens (pixels are already small), and at most 1.5x resolution
+  const renderer = new THREE.WebGLRenderer({ antialias: devicePixelRatio < 2, alpha: true, powerPreference: 'high-performance' })
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))
+  // a CPU rasteriser (SwiftShader, llvmpipe: no GPU or a blocklisted one) manages ~2 fps with this scene,
+  // so there the keyboard draws one still frame and renders only while it is being played
+  const gl = renderer.getContext()
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info')
+  const software = /swiftshader|llvmpipe|softpipe|software/i.test(dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '')
+  if (software) renderer.setPixelRatio(1)
+  let wake = (_ms?: number) => {} // set once the render loop exists
+  renderer.shadowMap.enabled = !software
   renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -49,7 +57,7 @@ onMounted(async () => {
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 200)
   const sun = new THREE.DirectionalLight(0xffffff, 1.6)
   sun.position.set(-6, 14, 8); sun.castShadow = true
-  sun.shadow.mapSize.set(1024, 1024)
+  sun.shadow.mapSize.set(512, 512)
   Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 8, bottom: -8 })
   scene.add(sun)
   const rim = new THREE.DirectionalLight(0xffffff, 0.9); rim.position.set(8, 4, -10); scene.add(rim)
@@ -195,6 +203,7 @@ onMounted(async () => {
   }
   function press(m: any, text?: string) {
     m.userData.down = 1
+    wake(2500) // long enough for the key, the ripple and a falling tile to finish
     sfx.click()
     if (!reduce) {
       waves.push({ x: m.position.x, z: m.position.z, t0: performance.now() })
@@ -227,6 +236,7 @@ onMounted(async () => {
   canvas.addEventListener('pointermove', e => {
     const r = canvas.getBoundingClientRect()
     look.set(((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1)
+    wake(500)
     const m = hit(e); canvas.style.cursor = m ? 'pointer' : 'default'
     if (holding && m && m !== holding) { release(holding); holding = m; press(m) } // slide across keys
   })
@@ -281,7 +291,25 @@ onMounted(async () => {
   const tilt = new THREE.Vector2()
   let visible = true
   const { gsap } = await import('gsap')
-  const frame = () => loop(performance.now())
+  let burstUntil = 0
+  // scrolling is the expensive moment (the page is already moving): skip 3D draws until it settles, then draw again
+  let scrolling = false, settle = 0
+  const onScroll = () => {
+    scrolling = true
+    clearTimeout(settle)
+    settle = window.setTimeout(() => { scrolling = false; if (software) wake(60) }, 160)
+  }
+  addEventListener('scroll', onScroll, { passive: true })
+  const frame = () => {
+    const now = performance.now()
+    if (!scrolling) loop(now)
+    if (software && now > burstUntil) gsap.ticker.remove(frame) // on-demand: stop once the burst is over
+  }
+  wake = (ms = 900) => {
+    if (!software) return
+    burstUntil = Math.max(burstUntil, performance.now() + ms)
+    if (visible) gsap.ticker.add(frame)
+  }
   function loop(now: number) {
     tilt.lerp(look, 0.06) // float + lean toward the pointer
     bounce *= 0.88
@@ -313,13 +341,15 @@ onMounted(async () => {
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting
     gsap.ticker.remove(frame) // one clock: the keyboard renders on GSAP's ticker, only while on screen
-    if (visible) gsap.ticker.add(frame)
+    if (visible && software) frame() // one still frame; input wakes it
+    else if (visible) gsap.ticker.add(frame)
   })
   io.observe(el)
   ready.value = true
 
   dispose = () => {
     gsap.ticker.remove(frame); io.disconnect(); ro.disconnect()
+    removeEventListener('scroll', onScroll); clearTimeout(settle)
     removeEventListener('keydown', onKeyDown); removeEventListener('keyup', onKeyUp)
     stopAccent(); pmrem.dispose(); renderer.dispose(); canvas.remove()
     tiles.forEach(t => t.el.remove()); Engine.clear(engine)
@@ -335,11 +365,10 @@ onBeforeUnmount(() => dispose())
   width: 100%;
   height: clamp(360px, 64svh, 660px);
   touch-action: manipulation;
-  opacity: 0;
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.duo-stage.ready { opacity: 1; }
-.duo-stage :deep(canvas) { display: block; width: 100% !important; height: 100% !important; }
+.duo-stage :deep(canvas) { display: block; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.duo-stage.ready :deep(canvas) { opacity: 1; }
+
 .typing-fx-tag {
   position: absolute;
   top: 10px;

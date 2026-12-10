@@ -52,7 +52,7 @@ const facts = [
 </script>
 
 <style scoped>
-.about { padding-block: clamp(96px, 16vh, 200px) clamp(64px, 10vh, 120px); display: grid; gap: clamp(40px, 7vw, 96px); }
+.about { padding-block: clamp(56px, 9vh, 112px) clamp(64px, 10vh, 120px); display: grid; gap: clamp(40px, 7vw, 96px); }
 .top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px clamp(32px, 6vw, 96px); align-items: center; }
 .statement { font-size: var(--t-xl); max-width: 16ch; line-height: 0.95; }
 .portrait { max-width: 440px; justify-self: end; }

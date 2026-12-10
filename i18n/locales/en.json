@@ -59,7 +59,7 @@
   "music": {
     "title": "Beats",
     "description": "Rap, trap, hybrid trap and remixes, made in FL Studio. Press play to hear them right here.",
-    "showAll": "See all beats",
+    "showAll": "Show {n} more beats",
     "play": "Play",
     "pause": "Pause",
     "seek": "Seek",
@@ -91,16 +91,16 @@
       "short": "Cashier and wage calculation for a motorbike wash, car wash, and cafe."
     },
     "laporku": {
-      "short": "Financial reporting app for small business owners—understand your numbers without knowing accounting."
+      "short": "Financial reporting app for small business owners, to understand your numbers without knowing accounting."
     },
     "agrika-gatya-arum": {
       "short": "Premium landing page for a birdnest export company, built to convert international buyers on first visit."
     },
     "agafood": {
-      "short": "One POS system running two restaurants—Takemori and Soondobu—in Banjarmasin."
+      "short": "One POS system running two restaurants, Takemori and Soondobu, in Banjarmasin."
     },
     "jenerymf-tools": {
-      "short": "Tailoring measurement tools built for Jenery—faster sizing, cleaner client records, and fewer manual calculations."
+      "short": "Tailoring measurement tools built for Jenery: faster sizing, cleaner client records, and fewer manual calculations."
     },
     "aldi-teori": {
       "short": "A knowledge base for historical figures and civilizations. Structured, searchable, built for learners."

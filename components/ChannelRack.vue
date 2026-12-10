@@ -22,11 +22,12 @@
       ><span>{{ $t(`rack.${t}`) }}</span></button>
     </div>
 
-    <div :id="`panel-${tab}`" class="panel" role="tabpanel" :aria-labelledby="`tab-${tab}`">
-      <ClientOnly>
+    <div ref="panelEl" :id="`panel-${tab}`" class="panel" role="tabpanel" :aria-labelledby="`tab-${tab}`">
+      <p v-if="!near" class="loading">{{ $t('rack.loading') }}</p>
+      <ClientOnly v-else>
         <template #fallback><p class="loading">{{ $t('rack.loading') }}</p></template>
-        <DuoDevice v-if="tab === 'keys'" />
-        <DrumPadMachine v-else />
+        <LazyDuoDevice v-if="tab === 'keys'" />
+        <LazyDrumPadMachine v-else />
       </ClientOnly>
     </div>
   </section>
@@ -36,6 +37,16 @@
 const TABS = ['keys', 'pads'] as const
 const head = ref<HTMLElement>()
 useScrollFx(head, fx => maskReveal(fx, 'h2'))
+
+// the 3D keyboard and pad engine (three.js, audio) wait until the rack is close to the screen
+const panelEl = ref<HTMLElement>()
+const near = ref(false)
+onMounted(() => {
+  if (!('IntersectionObserver' in window)) { near.value = true; return }
+  const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { near.value = true; io.disconnect() } }, { rootMargin: '400px 0px' })
+  if (panelEl.value) io.observe(panelEl.value)
+  onBeforeUnmount(() => io.disconnect())
+})
 type Tab = (typeof TABS)[number]
 
 const { side } = useSide()

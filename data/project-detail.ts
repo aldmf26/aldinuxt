@@ -252,7 +252,7 @@ export const projectsData = {
     role: "Full Stack Developer",
     impact: "Preserving indigenous language • Educational tool for schools • Community resource",
     problem: "The Dayak language has almost no digital presence. No translator, no dictionary app. Nothing is accessible online.",
-    solution: "Built a bilingual translation app with a curated Indonesian–Dayak dictionary. Small step toward preserving a language at risk of disappearing.",
+    solution: "Built a bilingual translation app with a curated Indonesian-Dayak dictionary. Small step toward preserving a language at risk of disappearing.",
     screenshots: [
       {
         image: "/detail/terjemahan/home.webp",

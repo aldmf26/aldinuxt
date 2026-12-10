@@ -7,6 +7,7 @@
 const dot = ref<HTMLElement>()
 const over = ref(false)
 let raf = 0, x = -100, y = -100, tx = -100, ty = -100, live = false
+let idle: ReturnType<typeof setTimeout> | undefined
 
 const tick = () => {
   x += (tx - x) * 0.22
@@ -20,6 +21,9 @@ const move = (e: PointerEvent) => {
   if (!live) { x = tx; y = ty; live = true; dot.value?.classList.add('live') }
   over.value = !!(e.target as HTMLElement).closest('a, button, [role="button"], .ch')
   if (!raf) raf = requestAnimationFrame(tick)
+  dot.value?.classList.remove('rest')
+  clearTimeout(idle)
+  idle = setTimeout(() => dot.value?.classList.add('rest'), 1200)
 }
 const leave = () => { live = false; dot.value?.classList.remove('live') }
 
@@ -33,6 +37,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('pointermove', move)
   document.removeEventListener('pointerleave', leave)
   cancelAnimationFrame(raf)
+  clearTimeout(idle)
 })
 </script>
 
@@ -44,6 +49,7 @@ onBeforeUnmount(() => {
   transition: width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease), opacity 0.3s, background-color 0.35s;
 }
 .cursor-dot.live { opacity: 0.9; }
+.cursor-dot.rest, .cursor-dot.on.rest { opacity: 0; }
 .cursor-dot.on { width: 44px; height: 44px; margin: -22px 0 0 -22px; opacity: 0.22; }
 </style>
 

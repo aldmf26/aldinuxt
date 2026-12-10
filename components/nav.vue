@@ -83,9 +83,11 @@ onUnmounted(() => st?.kill())
 .brand {
   font: 800 1.05rem/1 var(--font-display); font-variation-settings: 'wdth' 125; letter-spacing: -0.02em;
   text-decoration: none; padding: 8px 0;
-  transition: color 0.35s var(--ease);
+  /* hover: an accent rule draws under the name, the same fill motion as the site's links */
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0% 2px no-repeat;
+  transition: color 0.35s var(--ease), background-size 0.45s var(--ease);
 }
-.brand:hover { color: var(--accent); }
+.brand:hover { color: var(--accent); background-size: 100% 2px; }
 @media (prefers-reduced-motion: reduce) { .brand { transition: none; } }
 .readout { display: flex; gap: 18px; font-size: var(--t-xs); color: var(--text-secondary); }
 .readout b { color: var(--accent-text); font-weight: 500; }

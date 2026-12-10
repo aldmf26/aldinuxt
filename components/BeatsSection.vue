@@ -86,7 +86,7 @@
           </li>
         </ol>
       </template>
-      <button v-if="hidden" type="button" class="btn see-all" @click="showAll = true"><span>{{ $t('music.showAll') }} ({{ hidden }})</span></button>
+      <button v-if="hidden" type="button" class="btn see-all" @click="showAll = true"><span>{{ $t('music.showAll', { n: hidden }) }}</span></button>
     </div>
 
     <Transition name="mini">

@@ -30,7 +30,7 @@ const off = router.beforeEach(async (to, from) => {
   const main = document.getElementById('main')
   covering = new Promise<void>(resolve => {
     const tl = gsap.timeline({ onComplete: resolve })
-    tl.set(root.value, { visibility: 'visible' })
+    tl.set(root.value, { display: 'grid' })
       .fromTo(bars, { scaleY: 0, transformOrigin: '50% 100%' }, {
         scaleY: 1, duration: 0.55, ease: 'expo.inOut',
         stagger: { each: 0.035, from: 'random' }, // uneven rise, like a spectrum analyser
@@ -52,7 +52,7 @@ const unhook = nuxtApp.hook('page:finish', async () => {
   const bars = root.value!.querySelectorAll('.bar')
   const main = document.getElementById('main')
   const tl = gsap.timeline({
-    onComplete: () => { gsap.set(root.value, { visibility: 'hidden' }); ScrollTrigger.refresh() },
+    onComplete: () => { gsap.set(root.value, { display: 'none' }); ScrollTrigger.refresh() },
   })
   tl.to(label.value, { opacity: 0, y: -10, duration: 0.25, ease: 'power2.in' })
     .to(bars, { scaleY: 0, transformOrigin: '50% 0%', duration: 0.6, ease: 'expo.inOut', stagger: { each: 0.03, from: 'center' } }, 0.1)
@@ -64,8 +64,9 @@ onBeforeUnmount(() => { off(); unhook() })
 
 <style scoped>
 .curtain {
-  position: fixed; inset: 0; z-index: 300; pointer-events: none; visibility: hidden;
-  display: grid; grid-template-columns: repeat(12, 1fr);
+  /* not rendered between transitions (display, not visibility): nothing hidden stays in the page */
+  position: fixed; inset: 0; z-index: 300; pointer-events: none; display: none;
+  grid-template-columns: repeat(12, 1fr);
 }
 /* code and sound take turns across the bars */
 .bar { display: block; height: 100%; background: var(--clip-code); } /* scale set by GSAP only; the curtain is hidden between transitions */

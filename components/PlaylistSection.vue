@@ -238,6 +238,8 @@ const beat = `${(60 / BPM).toFixed(3)}s`
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
 }
 a.now-name:hover { color: var(--accent-text); }
+/* touch: a 24px+ tap area without moving the layout (the padding is cancelled by the margin) */
+@media (pointer: coarse) { a.now-name { padding-block: 6px; margin-block: -6px; } }
 
 @media (max-width: 760px) {
   .stage { --hd: 58px; align-content: start; padding-top: calc(var(--bar-h) + 24px); }

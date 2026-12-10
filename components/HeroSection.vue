@@ -89,7 +89,7 @@ useScrollFx(root, ({ gsap }) => {
 <style scoped>
 .hero {
   min-height: 100svh; container-type: inline-size;
-  display: grid; align-content: end; gap: clamp(20px, 3vw, 36px);
+  display: grid; align-content: center; gap: clamp(20px, 3vw, 36px);
   padding-top: calc(var(--bar-h) + 32px); padding-bottom: clamp(28px, 5vh, 56px);
 }
 .count { display: flex; gap: 14px; font-size: var(--t-xs); color: var(--text-secondary); }

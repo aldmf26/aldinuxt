@@ -59,7 +59,7 @@
   "music": {
     "title": "Beat",
     "description": "Rap, trap, hybrid trap dan remix, dibuat di FL Studio. Tekan play untuk mendengarkan langsung di sini.",
-    "showAll": "Lihat semua beat",
+    "showAll": "Tampilkan {n} beat lagi",
     "play": "Putar",
     "pause": "Jeda",
     "seek": "Geser posisi",
@@ -128,7 +128,7 @@
       ]
     },
     "laporku": {
-      "short": "Aplikasi laporan keuangan untuk pemilik usaha kecil—memahami angka tanpa harus menguasai akuntansi.",
+      "short": "Aplikasi laporan keuangan untuk pemilik usaha kecil, untuk memahami angka tanpa harus menguasai akuntansi.",
       "subtitle": "SaaS Pengelolaan Keuangan untuk UMKM Indonesia",
       "description": "Laporku mengubah data keuangan rumit menjadi informasi yang mudah dipahami pemilik usaha kecil.",
       "problem": "Pemilik usaha kecil sering tidak tahu apakah usahanya benar-benar untung. Aplikasi akuntansi yang ada terlalu rumit bagi pengguna tanpa latar belakang keuangan.",
@@ -165,7 +165,7 @@
       ]
     },
     "agafood": {
-      "short": "Satu sistem POS untuk dua restoran—Takemori dan Soondobu—di Banjarmasin.",
+      "short": "Satu sistem POS untuk dua restoran, Takemori dan Soondobu, di Banjarmasin.",
       "subtitle": "POS untuk Restoran Jepang dan Korea",
       "role": "Full Stack Developer",
       "impact": "Kasir, dapur, payroll, dan laporan dua restoran dikelola dari satu codebase",
@@ -187,7 +187,7 @@
       ]
     },
     "jenerymf-tools": {
-      "short": "Alat pengukuran jahit untuk Jenery—mengukur lebih cepat, menyimpan data pelanggan, dan mengurangi hitungan manual.",
+      "short": "Alat pengukuran jahit untuk Jenery: mengukur lebih cepat, menyimpan data pelanggan, dan mengurangi hitungan manual.",
       "subtitle": "Alat Ukur Jahit dan Kalkulator Pola",
       "description": "Toolkit praktis untuk membantu pekerjaan menjahit Jenery, istri saya. Aplikasi menyimpan ukuran tubuh pelanggan dan menghitung detail pola seperti lingkar lengan, dada, pinggang, lengan, serta ukuran lain sebelum membuat pakaian pesanan.",
       "role": "Full Stack Developer & Product Designer",

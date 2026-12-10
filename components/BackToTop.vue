@@ -20,8 +20,14 @@ const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // hidden while the footer is on screen, so it never covers the footer copy
 let footerIn = false
+// phones: shown only while scrolling back up, when going to the top is the likely intent, so it never sits over content being read
+let lastY = 0
+const touch = () => matchMedia('(pointer: coarse)').matches
 function onScroll() {
-  shown.value = window.scrollY > window.innerHeight * 0.8 && !footerIn
+  const y = window.scrollY
+  const goingUp = y < lastY - 4
+  lastY = y
+  shown.value = y > window.innerHeight * 0.8 && !footerIn && (!touch() || goingUp)
 }
 
 function toTop() {
@@ -72,5 +78,6 @@ onBeforeUnmount(() => { window.removeEventListener('scroll', onScroll); io?.disc
   .top:hover::before { clip-path: inset(0 0 0 0); }
 }
 .top:active { scale: 0.96; }
+@media (pointer: coarse) { .top { width: 44px; height: 44px; } .top.shown { opacity: 0.9; } }
 @media (prefers-reduced-motion: reduce) { .top, .top::before { transition: none; } }
 </style>

@@ -33,8 +33,8 @@ onMounted(async () => {
   // creep to 90 while the page really loads; the last 10 only once fonts + assets are in
   const creep = gsap.to(state, { p: 90, duration: 0.9, ease: 'power1.out', onUpdate: () => { pct.value = Math.round(state.p) } })
   const loaded = new Promise<void>(r => (document.readyState === 'complete' ? r() : addEventListener('load', () => r(), { once: true })))
-  const timeout = new Promise<void>(r => setTimeout(r, 1400)) // never hold the visitor longer than this (thumbnails may still be loading)
-  await Promise.race([Promise.all([loaded, document.fonts.ready, new Promise(r => setTimeout(r, 400))]), timeout])
+  const timeout = new Promise<void>(r => setTimeout(r, 700)) // never hold the visitor longer than this (thumbnails may still be loading)
+  await Promise.race([Promise.all([loaded, document.fonts.ready, new Promise(r => setTimeout(r, 300))]), timeout])
   creep.kill()
   await gsap.to(state, { p: 100, duration: 0.2, ease: 'power2.out', onUpdate: () => { pct.value = Math.round(state.p) } })
 
@@ -44,9 +44,10 @@ onMounted(async () => {
   // the screen opens like a portal; the page underneath comes forward out of the depth
   const tl = gsap.timeline({ onComplete: finish })
   tl.to(root.value.querySelector('.core'), { scale: 0.92, opacity: 0, duration: 0.25, ease: 'power2.in' })
-    .to(root.value.querySelector('.top'), { yPercent: -100, duration: 0.75, ease: 'expo.inOut' }, 0.12)
-    .to(root.value.querySelector('.bottom'), { yPercent: 100, duration: 0.75, ease: 'expo.inOut' }, 0.12)
-  if (main) tl.fromTo(main, { scale: 1.06, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, ease: 'expo.out', clearProps: 'transform,opacity' }, 0.25)
+    .to(root.value.querySelector('.top'), { yPercent: -100, duration: 0.55, ease: 'expo.inOut' }, 0.08)
+    .to(root.value.querySelector('.bottom'), { yPercent: 100, duration: 0.55, ease: 'expo.inOut' }, 0.08)
+  // scale only: the page is already painted behind the halves, so fading it from 0 would only delay its first contentful paint
+  if (main) tl.fromTo(main, { scale: 1.06 }, { scale: 1, duration: 0.9, ease: 'expo.out', clearProps: 'transform' }, 0.25)
 })
 
 async function finish() {

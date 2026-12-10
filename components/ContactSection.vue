@@ -111,6 +111,7 @@ const SOCIAL = [
   transition: background-size 0.45s var(--ease), color 0.3s var(--ease);
 }
 .mail:hover, .mail:focus-visible { color: var(--accent-ink); background-size: 100% 100%; }
+@media (pointer: coarse) { .mail { padding-block: 9px; margin-block: -9px; } }
 @media (max-width: 760px) { .talk { grid-template-columns: 1fr; } }
 .big {
   margin-top: clamp(64px, 12vh, 140px); margin-left: -0.05em; white-space: nowrap;
