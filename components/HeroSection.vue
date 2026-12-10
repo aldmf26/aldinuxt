@@ -109,6 +109,8 @@ useScrollFx(root, ({ gsap }) => {
 }
 .w { display: block; overflow: hidden; padding-bottom: 0.06em; }
 .w > span { display: block; }
+/* "Aldi" rests in the accent colour; the magnetic tint still works on top */
+.name :deep(.mt-ch:nth-child(n+8)) { color: var(--accent); }
 .under {
   display: grid; grid-template-columns: minmax(0, 38rem) auto; justify-content: space-between; align-items: end; gap: 24px 48px;
 }

@@ -83,7 +83,10 @@ onUnmounted(() => st?.kill())
 .brand {
   font: 800 1.05rem/1 var(--font-display); font-variation-settings: 'wdth' 125; letter-spacing: -0.02em;
   text-decoration: none; padding: 8px 0;
+  transition: color 0.35s var(--ease);
 }
+.brand:hover { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .brand { transition: none; } }
 .readout { display: flex; gap: 18px; font-size: var(--t-xs); color: var(--text-secondary); }
 .readout b { color: var(--accent-text); font-weight: 500; }
 .links { list-style: none; display: flex; gap: 22px; }
@@ -103,6 +106,11 @@ onUnmounted(() => st?.kill())
   background: var(--c); transition: scale 0.2s var(--ease);
 }
 .swatch:hover { scale: 1.15; }
+/* touch: 44px tap targets; the swatch's 10px padding is transparent, so the visible dot stays 24px */
+@media (pointer: coarse) {
+  .swatch { width: 44px; height: 44px; padding: 10px; background-clip: content-box; }
+  .brand, .langs a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+}
 .swatch[aria-pressed='true'] { outline: 2px solid var(--text-primary); outline-offset: 2px; }
 .swatch:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .cycle { display: none; }

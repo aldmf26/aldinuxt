@@ -31,7 +31,7 @@
         :style="{ '--lvl': p.level, '--d': `${(i % 4) * 0.11}s` }"
         @click.capture="pick(i, $event)"
       >
-        <NuxtLink :to="localePath(`/projects/${p.slug}`)" class="ch" :class="{ spot: effects.spotlightCards }" @pointermove="spot" @pointerenter="e => e.pointerType === 'mouse' && (active = i)" @focus="e => (e.target as HTMLElement).matches(':focus-visible') && (active = i)">
+        <NuxtLink :to="localePath(`/projects/${p.slug}`)" class="ch" :class="{ spot: effects.spotlightCards, tilt: effects.tiltCards }" @pointermove="spot" @pointerleave="unspot" @pointerenter="e => e.pointerType === 'mouse' && (active = i)" @focus="e => (e.target as HTMLElement).matches(':focus-visible') && (active = i)">
           <span class="no num">{{ String(i + 1).padStart(2, '0') }}</span>
           <span class="main">
             <span class="meter" aria-hidden="true"><i /><i /></span>
@@ -85,12 +85,18 @@ onMounted(() => {
 onBeforeUnmount(() => io?.disconnect())
 
 // spotlight: the light inside the strip follows the pointer (mouse only, off by flag)
+// tilt: the strip leans a few degrees toward the pointer, and the light follows it (mouse only, off by flag)
 function spot(e: PointerEvent) {
-  if (!effects.spotlightCards || e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if ((!effects.spotlightCards && !effects.tiltCards) || e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const el = e.currentTarget as HTMLElement
   const r = el.getBoundingClientRect()
-  el.style.setProperty('--mx', `${e.clientX - r.left}px`)
-  el.style.setProperty('--my', `${e.clientY - r.top}px`)
+  const x = e.clientX - r.left, y = e.clientY - r.top
+  el.style.setProperty('--mx', `${x}px`)
+  el.style.setProperty('--my', `${y}px`)
+  if (effects.tiltCards) el.style.transform = `perspective(900px) rotateX(${(0.5 - y / r.height) * 8}deg) rotateY(${(x / r.width - 0.5) * 8}deg)`
+}
+function unspot(e: PointerEvent) {
+  (e.currentTarget as HTMLElement).style.transform = ''
 }
 
 // touch: first tap puts a strip on the display, a second tap on it opens the case study
@@ -148,6 +154,7 @@ function pick(i: number, e: MouseEvent) {
   opacity: 0; transition: opacity 0.4s var(--ease);
 }
 .spot:hover::after { opacity: 1; }
+.tilt { transition: transform 0.35s var(--ease); will-change: transform; }
 
 /* middle row: meter beside the name, full height */
 .main { width: 100%; min-height: 0; display: flex; justify-content: center; align-items: stretch; gap: 14px; }

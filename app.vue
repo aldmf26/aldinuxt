@@ -2,6 +2,7 @@
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+  <CursorDot />
 </template>
 
 <script setup>
@@ -14,8 +15,13 @@ useHead(() => ({ htmlAttrs: { lang: head.value.htmlAttrs?.lang }, link: head.val
 </script>
 
 <style>
-html, body {
+html {
   background-color: var(--bg-primary);
+}
+body {
+  background: transparent; /* the studio light (body::before in main.css) paints above the page colour */
+}
+html, body {
   margin: 0;
   padding: 0;
 }

@@ -10,7 +10,8 @@
           :src="logo"
           :alt="projectLogos.length > 1 ? `${project.title} brand ${index + 1}` : `${project.title} logo`"
           @error="($event.target as HTMLImageElement).remove()"
-          height="56"
+          :width="logoSize[logo]?.[0]"
+          :height="logoSize[logo]?.[1] ?? 56"
         />
       </div>
       <h1 class="display">{{ project.title }}</h1>
@@ -28,19 +29,19 @@
     </header>
 
     <section class="story wrap">
-      <div>
+      <div class="draw-line">
         <h2>{{ $t('project.problem') }}</h2>
         <p>{{ localized('problem') }}</p>
       </div>
-      <div v-if="Array.isArray(project.solution)">
+      <div v-if="Array.isArray(project.solution)" class="draw-line">
         <h2>{{ $t('project.built') }}</h2>
         <ul><li v-for="item in localizedList('solution')" :key="item">{{ item }}</li></ul>
       </div>
-      <div v-else>
+      <div v-else class="draw-line">
         <h2>{{ $t('project.outcome') }}</h2>
         <p>{{ localized('solution') }}</p>
       </div>
-      <div v-if="'decisions' in project">
+      <div v-if="'decisions' in project" class="draw-line">
         <h2>{{ $t('project.decisions') }}</h2>
         <ul><li v-for="item in localizedList('decisions')" :key="item">{{ item }}</li></ul>
       </div>
@@ -85,6 +86,7 @@
 </template>
 
 <script setup lang="ts">
+import { logoSize } from '~/data/logo-size'
 import { projects } from '~/data/project'
 import { projectsData } from '~/data/project-detail'
 import { FIRST_YEAR } from '~/data/timeline'
@@ -253,7 +255,11 @@ h1 { font-size: clamp(2.6rem, 0.6rem + 9vw, 13.5rem); margin-left: -0.05em; over
 .shots img {
   display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100svh - var(--bar-h) - 150px);
   border-radius: var(--clip-r); border: 1px solid var(--line);
+  transition: border-color 0.4s var(--ease), transform 0.5s var(--ease);
 }
+.shots img.zoomable:hover { border-color: var(--accent); transform: scale(1.012); }
+@media (prefers-reduced-motion: reduce) { .shots img { transition: none; } .shots img.zoomable:hover { transform: none; } }
+@media (hover: none) { .shots img.zoomable:hover { transform: none; border-color: var(--line); } }
 figcaption { margin-top: 12px; font-size: var(--t-s); color: var(--text-secondary); max-width: 60ch; }
 figcaption strong { display: block; color: var(--text-primary); margin-bottom: 2px; }
 .next {

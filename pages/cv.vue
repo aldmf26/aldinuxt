@@ -18,12 +18,13 @@
       </div>
     </header>
 
-    <section>
+    <div class="cv-main">
+    <section class="draw-line">
       <h2>{{ c.headings.summary }}</h2>
       <p>{{ c.summary }}</p>
     </section>
 
-    <section>
+    <section class="draw-line">
       <h2>{{ c.headings.experience }}</h2>
       <div v-for="j in c.jobs" :key="j.org" class="cv-block">
         <h3>{{ j.role }}</h3>
@@ -33,7 +34,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="draw-line">
       <h2>{{ c.headings.education }}</h2>
       <div class="cv-block">
         <h3>{{ c.education.degree }}</h3>
@@ -42,7 +43,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="draw-line">
       <h2>{{ c.headings.projects }}</h2>
       <div v-for="p in c.projects" :key="p.name" class="cv-block">
         <h3>{{ p.name }}<template v-if="p.url"> · <a :href="p.url" class="link">{{ p.url.replace(/^https?:\/\//, '').replace(/\/$/, '') }}</a></template></h3>
@@ -50,12 +51,13 @@
       </div>
     </section>
 
-    <section>
+    <section class="draw-line">
       <h2>{{ c.headings.skills }}</h2>
       <ul class="cv-skills">
         <li v-for="s in c.skills" :key="s.group"><strong>{{ s.group }}:</strong> {{ s.items }}</li>
       </ul>
     </section>
+    </div>
   </article>
 </template>
 
@@ -75,6 +77,14 @@ useHead(() => ({
 
 <style scoped>
 .cv { max-width: 820px; padding-top: calc(var(--bar-h) + 48px); padding-bottom: 96px; }
+.cv-main { counter-reset: bar; }
+section { counter-increment: bar; }
+h2::before { content: counter(bar, decimal-leading-zero) ' · '; font: 500 var(--t-xs)/1 var(--font-mono, monospace); color: var(--accent); letter-spacing: 0.04em; vertical-align: middle; margin-right: 0.35em; }
+@media (min-width: 960px) {
+  .cv { max-width: 1040px; display: grid; grid-template-columns: 280px 1fr; gap: 0 64px; align-items: start; }
+  .cv-top { position: sticky; top: calc(var(--bar-h) + 32px); border-bottom: 0; padding-bottom: 0; }
+  .cv-top .cv-name { font-size: clamp(2.2rem, 3.4vw, 3rem); }
+}
 .cv-top { display: grid; gap: 14px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
 .cv-name { font-size: var(--t-xl); }
 .cv-headline { font-size: var(--t-m); color: var(--text-secondary); }
@@ -106,6 +116,8 @@ p { max-width: 68ch; }
   h2 { font: 700 13pt/1.2 Arial, Helvetica, sans-serif; letter-spacing: 0; margin-bottom: 8px; }
   h3 { font-size: 11pt; }
   section { padding: 12px 0; border-color: #bbb; break-inside: auto; }
+  .cv { display: block; }
+  h2::before { content: none; }
   .cv-top { padding-bottom: 12px; border-color: #bbb; }
   .cv-block { break-inside: avoid; }
   .link { color: #000; text-decoration: none; }

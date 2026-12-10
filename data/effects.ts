@@ -4,4 +4,5 @@ export const effects = {
   spotlightCards: true, // project channel strips: light follows the cursor
   splitFlapName: true, // project display name flips like a departure board on change
   explodedShot: true, // first case-study screenshot splits into layers on hover
+  tiltCards: true, // project channel strips: tilt toward the cursor (mouse only, a few degrees)
 } as const

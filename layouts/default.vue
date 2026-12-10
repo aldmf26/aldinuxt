@@ -12,6 +12,6 @@
 </template>
 
 <style scoped>
-.shell { min-height: 100svh; overflow-x: clip; background: var(--bg-primary); color: var(--text-primary); }
+.shell { min-height: 100svh; overflow-x: clip; color: var(--text-primary); } /* no bg here: body paints it, so the studio light behind it shows */
 main:focus { outline: none; }
 </style>

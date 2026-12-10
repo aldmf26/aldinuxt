@@ -223,7 +223,7 @@ export const projectsData = {
     role: "Full Stack Developer",
     impact: "Free educational resource • Mobile-responsive learning platform",
     problem: "Historical knowledge in Bahasa Indonesia is scattered across low-quality sites with poor search and no structure.",
-    solution: "Built a categorized knowledge base with clean search — historical figures, civilizations, and timelines in one place.",
+    solution: "Built a categorized knowledge base with clean search: historical figures, civilizations, and timelines in one place.",
     screenshots: [
       {
         image: "/detail/teory/landing.webp",
@@ -251,7 +251,7 @@ export const projectsData = {
     year: "2024",
     role: "Full Stack Developer",
     impact: "Preserving indigenous language • Educational tool for schools • Community resource",
-    problem: "The Dayak language has almost no digital presence. No translator, no dictionary app — nothing accessible online.",
+    problem: "The Dayak language has almost no digital presence. No translator, no dictionary app. Nothing is accessible online.",
     solution: "Built a bilingual translation app with a curated Indonesian–Dayak dictionary. Small step toward preserving a language at risk of disappearing.",
     screenshots: [
       {
@@ -333,7 +333,7 @@ export const projectsData = {
     role: "Full Stack Developer",
     impact: "Specialized vocabulary resource • Academic research tool • Environmental education support",
     problem: "Researchers and field workers in Kalimantan's wetlands had no specialized bilingual vocabulary tool for ecology terms.",
-    solution: "Created a focused translation app with a wetlands-specific dictionary — built for scientists and conservationists, not tourists.",
+    solution: "Created a focused translation app with a wetlands-specific dictionary, built for scientists and conservationists, not tourists.",
     screenshots: [
       {
         image: "/detail/efw/01-home.webp",

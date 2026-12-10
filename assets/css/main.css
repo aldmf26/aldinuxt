@@ -48,13 +48,45 @@ body {
   font-family: var(--font-body);
   font-size: var(--t-body);
   font-variation-settings: 'wdth' 100;
-  background: var(--bg-primary);
+  background: transparent;
   color: var(--text-primary);
   overflow-x: hidden;
   line-height: 1.5;
 }
 
+/* studio light: one fixed warm pool + fine grain behind every page (static, no per-frame cost) */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 92% 104%, color-mix(in oklab, var(--accent) 26%, transparent), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+}
+
+/* the timeline bar: a rule that draws across as the block scrolls into view (scroll-driven, no JS) */
+@supports (animation-timeline: view()) {
+  .draw-line { position: relative; }
+  .draw-line::before {
+    content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px;
+    background: var(--accent); transform-origin: left; transform: scaleX(0);
+    animation: draw-rule linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
+  }
+}
+@keyframes draw-rule { to { transform: scaleX(1); } }
+/* one reveal rhythm for section titles on CV and case study: rise + fade as they enter, same easing as the rule */
+@supports (animation-timeline: view()) {
+  .cv h2, .story h2 { animation: title-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+}
+@keyframes title-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cv h2, .story h2 { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .draw-line::before { animation: none; transform: none; } }
+
 a { color: inherit; }
+
+/* touch screens: text links and nav links get a comfortable tap height (WCAG 2.5.8) */
+@media (pointer: coarse) {
+  .link { display: inline-block; padding-block: 6px; }
+  .transport .links a { min-height: 44px; display: inline-flex; align-items: center; }
+}
 img { max-width: 100%; display: block; }
 
 .font-display { font-family: var(--font-display); }
