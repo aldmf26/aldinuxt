@@ -18,8 +18,10 @@ const shown = ref(false)
 const miniDocked = useState('miniDocked', () => false)
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
+// hidden while the footer is on screen, so it never covers the footer copy
+let footerIn = false
 function onScroll() {
-  shown.value = window.scrollY > window.innerHeight * 0.8
+  shown.value = window.scrollY > window.innerHeight * 0.8 && !footerIn
 }
 
 function toTop() {
@@ -28,11 +30,17 @@ function toTop() {
   else window.scrollTo({ top: 0, behavior: reduce() ? 'auto' : 'smooth' })
 }
 
+let io: IntersectionObserver | undefined
 onMounted(() => {
+  const footer = document.getElementById('contact')
+  if (footer) {
+    io = new IntersectionObserver(([e]) => { footerIn = !!e?.isIntersecting; onScroll() }, { threshold: 0.15 })
+    io.observe(footer)
+  }
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
 })
-onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+onBeforeUnmount(() => { window.removeEventListener('scroll', onScroll); io?.disconnect() })
 </script>
 
 <style scoped>

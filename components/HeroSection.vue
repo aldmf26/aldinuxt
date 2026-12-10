@@ -5,7 +5,7 @@
     </p>
 
     <h1 class="display name">
-      <span class="w"><span>FahrizAldi</span></span>
+      <span class="w"><span><MagneticText v-if="effects.magneticName" text="FahrizAldi" :push="44" /><template v-else>FahrizAldi</template></span></span>
     </h1>
 
     <div class="under">
@@ -37,6 +37,7 @@
 <script setup lang="ts">
 import { projects } from '~/data/project'
 import { southGun } from '~/data/beats'
+import { effects } from '~/data/effects'
 
 const WA = 'https://wa.me/6289541311053'
 const localePath = useLocalePath()
@@ -124,7 +125,9 @@ useScrollFx(root, ({ gsap }) => {
   display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer;
   font: inherit; color: var(--accent-text); text-decoration: none;
 }
-.latest a:hover, .latest button:hover, .latest a:focus-visible, .latest button:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+/* hover: the link fills with the accent from the left, like the buttons */
+.latest a, .latest button { background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 0% 100%; transition: background-size 0.45s var(--ease), color 0.3s var(--ease); }
+.latest a:hover, .latest button:hover, .latest a:focus-visible, .latest button:focus-visible { color: var(--accent-ink); background-size: 100% 100%; }
 .latest svg { width: 12px; height: 12px; fill: currentColor; }
 .dot { width: 14px; height: 8px; border-radius: 2px; background: var(--clip-code); }
 .dot.beat { background: var(--clip-beat); }

@@ -20,7 +20,9 @@
 defineProps<{ error?: { statusCode?: number } }>()
 const localePath = useLocalePath()
 const home = () => clearError({ redirect: localePath('/') })
-useHead({ title: '404 · Aldi Fahrizaldi' })
+// the active locale decides the language of the 404 (/id/... is Indonesian, /en/... English)
+const { locale } = useI18n()
+useHead({ htmlAttrs: { lang: locale.value }, title: '404 · Aldi Fahrizaldi' })
 </script>
 
 <style scoped>

@@ -53,6 +53,7 @@ export default defineNuxtConfig({
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
       ],
+      htmlAttrs: { lang: 'id' }, // default locale; pages with a locale head and the 404 (error.vue) override it
       link: [
         { rel: 'icon', href: '/favicon.ico' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

@@ -49,7 +49,8 @@
     <section ref="shots" class="shots wrap">
       <template v-for="(img, i) in project.screenshots" :key="i">
         <figure v-if="img.image" :class="{ phone: 'phone' in img }" :style="{ '--i': i }">
-          <img class="zoomable" :src="img.image" :alt="localizedScreenshot(i, 'title', img.title)" :loading="i ? 'lazy' : 'eager'" decoding="async" width="1600" height="1000" role="button" tabindex="0" @click="openShot(img.image, localizedScreenshot(i, 'title', img.title))" @keydown.enter.prevent="openShot(img.image, localizedScreenshot(i, 'title', img.title))" />
+          <ExplodedShot v-if="i === 0 && effects.explodedShot && !('phone' in img)" class="zoomable" :src="img.image" :alt="localizedScreenshot(i, 'title', img.title)" role="button" tabindex="0" @click="openShot(img.image, localizedScreenshot(i, 'title', img.title))" @keydown.enter.prevent="openShot(img.image, localizedScreenshot(i, 'title', img.title))" />
+          <img v-else class="zoomable" :src="img.image" :alt="localizedScreenshot(i, 'title', img.title)" :loading="i ? 'lazy' : 'eager'" decoding="async" width="1600" height="1000" role="button" tabindex="0" @click="openShot(img.image, localizedScreenshot(i, 'title', img.title))" @keydown.enter.prevent="openShot(img.image, localizedScreenshot(i, 'title', img.title))" />
           <figcaption>
             <strong>{{ localizedScreenshot(i, 'title', img.title) }}</strong>
             {{ localizedScreenshot(i, 'description', img.description) }}
@@ -87,6 +88,7 @@
 import { projects } from '~/data/project'
 import { projectsData } from '~/data/project-detail'
 import { FIRST_YEAR } from '~/data/timeline'
+import { effects } from '~/data/effects'
 
 const route = useRoute()
 const localePath = useLocalePath()
@@ -160,7 +162,8 @@ useScrollFx(shots, ({ gsap }) => {
 useHead({
   title: project.value ? `${project.value.title} · Aldi Fahrizaldi` : 'Project Not Found',
   meta: [
-    { name: 'description', content: project.value?.subtitle || '' },
+    // 50 to 160 characters for search snippets; the visible lede stays as written
+    { name: 'description', content: project.value ? `${localized('subtitle').replace(/\.$/, '')}. Web app by Aldi Fahrizaldi, ${project.value.year}.` : '' },
   ],
 })
 

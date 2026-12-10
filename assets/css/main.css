@@ -133,7 +133,12 @@ img { max-width: 100%; display: block; }
   text-decoration: underline; text-underline-offset: 4px;
   text-decoration-color: var(--accent); text-decoration-thickness: 2px;
 }
-.link:hover { color: var(--accent-text); }
+/* hover: the link fills with the accent from the left, like the buttons (not a colour-only change) */
+.link {
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 0% 100%;
+  transition: background-size 0.45s var(--ease), color 0.3s var(--ease);
+}
+.link:hover, .link:focus-visible { color: var(--accent-ink); text-decoration-color: transparent; background-size: 100% 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

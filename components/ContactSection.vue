@@ -105,8 +105,12 @@ const SOCIAL = [
   background: var(--accent); color: var(--accent-ink); font-weight: 700; transition: opacity 0.2s;
 }
 .send:disabled { opacity: 0.35; cursor: default; }
-.mail { justify-self: start; font-size: var(--t-xs); color: var(--text-secondary); }
-.mail:hover, .mail:focus-visible { color: var(--text-primary); }
+.mail {
+  justify-self: start; font-size: var(--t-xs); color: var(--text-secondary); padding: 2px 4px; margin: -2px -4px;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 0% 100%;
+  transition: background-size 0.45s var(--ease), color 0.3s var(--ease);
+}
+.mail:hover, .mail:focus-visible { color: var(--accent-ink); background-size: 100% 100%; }
 @media (max-width: 760px) { .talk { grid-template-columns: 1fr; } }
 .big {
   margin-top: clamp(64px, 12vh, 140px); margin-left: -0.05em; white-space: nowrap;

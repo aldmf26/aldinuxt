@@ -34,7 +34,7 @@ onMounted(async () => {
   const creep = gsap.to(state, { p: 90, duration: 0.9, ease: 'power1.out', onUpdate: () => { pct.value = Math.round(state.p) } })
   const loaded = new Promise<void>(r => (document.readyState === 'complete' ? r() : addEventListener('load', () => r(), { once: true })))
   const timeout = new Promise<void>(r => setTimeout(r, 1400)) // never hold the visitor longer than this (thumbnails may still be loading)
-  await Promise.race([Promise.all([loaded, document.fonts.ready, new Promise(r => setTimeout(r, 700))]), timeout])
+  await Promise.race([Promise.all([loaded, document.fonts.ready, new Promise(r => setTimeout(r, 400))]), timeout])
   creep.kill()
   await gsap.to(state, { p: 100, duration: 0.2, ease: 'power2.out', onUpdate: () => { pct.value = Math.round(state.p) } })
 

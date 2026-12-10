@@ -398,6 +398,8 @@ onBeforeUnmount(() => { io?.disconnect(); destroy(); window.removeEventListener(
 }
 .row:hover::before, .row:focus-visible::before, .row.on::before { clip-path: inset(0 0 0 0); }
 .row:hover, .row:focus-visible, .row.on { color: var(--clip-beat-ink); }
+/* the playing row is already filled, so hovering it draws an inset frame: a visible change either way */
+@media (hover: hover) { .row.on:hover { box-shadow: inset 0 0 0 2px var(--bg-primary); } }
 .row:hover .r-type, .row:hover .r-bpm, .row:hover .r-year, .row:hover .no,
 .row.on .r-type, .row.on .r-bpm, .row.on .r-year, .row.on .no { color: var(--clip-beat-ink); }
 .no, .r-bpm, .r-year { font-size: var(--t-xs); color: var(--text-secondary); }

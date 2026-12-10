@@ -10,7 +10,7 @@
       <p class="lcd-head num">CH {{ String(active + 1).padStart(2, '0') }} · {{ cur.year }} · {{ cur.type.toUpperCase() }}</p>
       <Transition name="lcd" mode="out-in">
         <div :key="cur.slug" class="lcd-body">
-          <h3 class="lcd-name">{{ cur.name }}</h3>
+          <h3 class="lcd-name"><SplitFlapText v-if="effects.splitFlapName" :text="cur.name" /><template v-else>{{ cur.name }}</template></h3>
           <p class="lcd-text">{{ short(cur) }}</p>
           <div class="lcd-foot">
             <span class="lcd-stack">{{ cur.stack.join(' · ') }}</span>
@@ -31,7 +31,7 @@
         :style="{ '--lvl': p.level, '--d': `${(i % 4) * 0.11}s` }"
         @click.capture="pick(i, $event)"
       >
-        <NuxtLink :to="localePath(`/projects/${p.slug}`)" class="ch" @pointerenter="e => e.pointerType === 'mouse' && (active = i)" @focus="e => (e.target as HTMLElement).matches(':focus-visible') && (active = i)">
+        <NuxtLink :to="localePath(`/projects/${p.slug}`)" class="ch" :class="{ spot: effects.spotlightCards }" @pointermove="spot" @pointerenter="e => e.pointerType === 'mouse' && (active = i)" @focus="e => (e.target as HTMLElement).matches(':focus-visible') && (active = i)">
           <span class="no num">{{ String(i + 1).padStart(2, '0') }}</span>
           <span class="main">
             <span class="meter" aria-hidden="true"><i /><i /></span>
@@ -47,6 +47,7 @@
 <script setup lang="ts">
 import { projects } from '~/data/project'
 import { projectsData } from '~/data/project-detail'
+import { effects } from '~/data/effects'
 
 const localePath = useLocalePath()
 const { t, te } = useI18n()
@@ -82,6 +83,15 @@ onMounted(() => {
   desk.value.querySelectorAll('.strip').forEach(s => io!.observe(s))
 })
 onBeforeUnmount(() => io?.disconnect())
+
+// spotlight: the light inside the strip follows the pointer (mouse only, off by flag)
+function spot(e: PointerEvent) {
+  if (!effects.spotlightCards || e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const el = e.currentTarget as HTMLElement
+  const r = el.getBoundingClientRect()
+  el.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  el.style.setProperty('--my', `${e.clientY - r.top}px`)
+}
 
 // touch: first tap puts a strip on the display, a second tap on it opens the case study
 function pick(i: number, e: MouseEvent) {
@@ -131,6 +141,13 @@ function pick(i: number, e: MouseEvent) {
 .on .ch::before, .ch:focus-visible::before { clip-path: inset(0 0 0 0); }
 .no { font-size: var(--t-xs); color: var(--text-secondary); }
 .on .no, .on .year { color: var(--clip-code-ink); }
+/* spotlight: a soft pool of light that follows the pointer (set by spot()) */
+.spot::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle 160px at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--text-primary) 16%, transparent), transparent 70%);
+  opacity: 0; transition: opacity 0.4s var(--ease);
+}
+.spot:hover::after { opacity: 1; }
 
 /* middle row: meter beside the name, full height */
 .main { width: 100%; min-height: 0; display: flex; justify-content: center; align-items: stretch; gap: 14px; }

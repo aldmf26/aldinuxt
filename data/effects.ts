@@ -1,0 +1,7 @@
+// On/off switch per hover effect. Set a flag to false to return that spot to the original look.
+export const effects = {
+  magneticName: true, // hero name: letters push away from the cursor (components/MagneticText.vue)
+  spotlightCards: true, // project channel strips: light follows the cursor
+  splitFlapName: true, // project display name flips like a departure board on change
+  explodedShot: true, // first case-study screenshot splits into layers on hover
+} as const

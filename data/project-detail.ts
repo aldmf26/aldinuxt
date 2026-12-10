@@ -101,7 +101,7 @@ export const projectsData = {
     role: "Full Stack Developer & Product Designer",
     impact: "Active users tracking Rp 50M+ monthly transactions • 95% user satisfaction • Reduced bookkeeping time by 70%",
     problem: "Small business owners in Indonesia often have no idea if their business is actually profitable. Existing accounting tools are too complex for people without a finance background.",
-    solution: "Built a dashboard that turns raw transaction data into plain-language financial summaries — revenue, expenses, and profit at a glance. No accounting degree required.",
+    solution: "Built a dashboard that turns raw transaction data into plain-language financial summaries: revenue, expenses, and profit at a glance. No accounting degree required.",
     screenshots: [
       {
         image: "/detail/laporku/landing.webp",
@@ -136,7 +136,7 @@ export const projectsData = {
     year: "2024",
     role: "Full Stack Developer & UI Designer",
     impact: "Professional web presence for international B2B transactions • SEO-optimized for global reach",
-    problem: "A premium birdnest export company needed a web presence that could earn the trust of international buyers immediately — without looking like every other Indonesian export site.",
+    problem: "A premium birdnest export company needed a web presence that could earn the trust of international buyers immediately, without looking like every other Indonesian export site.",
     solution: "Designed a clean, premium landing page with strong visual hierarchy and product-focused content. Every section is built to answer a buyer's question before they ask it.",
     screenshots: [
       {
@@ -158,8 +158,8 @@ export const projectsData = {
     link: "",
     year: "2024",
     role: "Full Stack Developer",
-    problem: "Two restaurants with different menus, brands, and staff needed their own POS — but building two separate systems would double the maintenance cost and effort.",
-    solution: "Built one unified POS system with separate configurations per restaurant. Cashier, kitchen, payroll, and reporting — all in one codebase, deployed twice.",
+    problem: "Two restaurants with different menus, brands, and staff needed their own POS, but building two separate systems would double the maintenance cost and effort.",
+    solution: "Built one unified POS system with separate configurations per restaurant. Cashier, kitchen, payroll, and reporting, all in one codebase, deployed twice.",
     screenshots: [
       {
         image: "/detail/resto/home.webp",
