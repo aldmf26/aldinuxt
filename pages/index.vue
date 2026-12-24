@@ -4,6 +4,7 @@
     <PlaylistSection />
     <CodeIndex />
     <BeatsSection />
+    <ReelsPatch />
     <ChannelRack />
     <AboutCv />
     <ContactSection />

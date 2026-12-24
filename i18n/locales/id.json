@@ -72,6 +72,21 @@
     "toDeck": "Kembali ke deck",
     "close": "Tutup pemutar"
   },
+  "reels": {
+    "title": "Dari FL Studio ke layar HP",
+    "sub": "Musik saya untuk South Gun dan MC RUM, plus beat yang saya bikin sendiri.",
+    "screen": "Layar video",
+    "play": "Putar video",
+    "loading": "Memuat video…",
+    "items": {
+      "mc-rum": { "role": "Programmed by AldMF Beat" },
+      "south-gun": { "role": "Grup rap saya, saya produsernya" },
+      "rambut-nenek": { "role": "Remix saya, trap" },
+      "hybrid-trap": { "role": "Beat saya di FL Studio" },
+      "dari-mulut": { "name": "Dari mulut", "role": "Suara beatbox saya jadikan beat" },
+      "drum-pad": { "role": "Main langsung pakai jari" }
+    }
+  },
   "project": {
     "role": "Peran",
     "year": "Tahun",

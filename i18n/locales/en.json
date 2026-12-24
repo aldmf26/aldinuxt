@@ -72,6 +72,21 @@
     "toDeck": "Back to the deck",
     "close": "Close player"
   },
+  "reels": {
+    "title": "From FL Studio to your phone",
+    "sub": "My music for South Gun and MC RUM, plus beats I made on my own.",
+    "screen": "Video screen",
+    "play": "Play video",
+    "loading": "Loading video…",
+    "items": {
+      "mc-rum": { "role": "Programmed by AldMF Beat" },
+      "south-gun": { "role": "My rap group, I produce the music" },
+      "rambut-nenek": { "role": "My remix, trap" },
+      "hybrid-trap": { "role": "My beat in FL Studio" },
+      "dari-mulut": { "name": "From the mouth", "role": "Beatbox sounds turned into a beat" },
+      "drum-pad": { "role": "Finger drumming, played live" }
+    }
+  },
   "project": {
     "role": "Role",
     "year": "Year",

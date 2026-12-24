@@ -307,7 +307,11 @@ onMounted(async () => {
 // the hero's "play newest beat" button
 const onPlayRequest = (e: Event) => load((e as CustomEvent<number>).detail ?? 0)
 onMounted(() => window.addEventListener('beats:play', onPlayRequest))
-onBeforeUnmount(() => { io?.disconnect(); destroy(); window.removeEventListener('beats:play', onPlayRequest) })
+// one sound at a time: a reel starting (ReelsPatch.vue) stops the deck, and the other way round
+const onReelPlay = () => { if (playing.value) player ? player.pauseVideo() : destroy() }
+onMounted(() => window.addEventListener('reel:play', onReelPlay))
+watch(playing, v => { if (v) window.dispatchEvent(new Event('deck:play')) })
+onBeforeUnmount(() => { io?.disconnect(); destroy(); window.removeEventListener('beats:play', onPlayRequest); window.removeEventListener('reel:play', onReelPlay) })
 </script>
 
 <style scoped>

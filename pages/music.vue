@@ -5,6 +5,7 @@
       <h1 class="sr-only">{{ $t('music.title') }} · Aldi Fahrizaldi</h1>
     </div>
     <BeatsSection />
+    <ReelsPatch />
     <ContactSection />
   </div>
 </template>

@@ -32,7 +32,7 @@ One person who ships both software and beats with the same craft. The two sides 
 ## Capabilities and Constraints
 
 - Nuxt 3 app, deployed on Vercel. Bilingual ID (default) / EN via @nuxtjs/i18n — must stay.
-- Music playback: link out to SoundCloud and YouTube only; no self-hosted audio. Players must be custom-styled (not the default YouTube look) but still play the real YouTube/SoundCloud source. Within platform terms the embed must stay visible while playing (styled facade before play is fine).
+- Music playback: link out to SoundCloud and YouTube only; no self-hosted audio. Reels section (owner request 2026-12-24) also embeds Instagram and TikTok, loaded on click only. Players must be custom-styled (not the default YouTube look) but still play the real YouTube/SoundCloud source. Within platform terms the embed must stay visible while playing (styled facade before play is fine).
 - Must stay light on phones: no heavy 3D libraries; CSS-first motion; images optimised.
 - Must keep: the interactive MIDI piano and the coding (mechanical) keyboard.
 - Must keep: the colour theme switcher (owner request 2026-11-06). Fix colour bugs when switching (elements that keep the old colour or flash), and give the switch a smooth, striking transition. Must respect prefers-reduced-motion and stay light on phones.
