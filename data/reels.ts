@@ -9,7 +9,7 @@ export const reels: Reel[] = [
   { id: 'rambut-nenek', name: 'Rambut Nenek', tt: '7334729306624576773' },
   { id: 'hybrid-trap', name: 'Hybrid trap', ig: 'DP1aYMUkgYr' },
   { id: 'dari-mulut', tt: '7631211229369126152' },
-  { id: 'drum-pad', name: 'Drum pad', tt: '7165104864849186074' },
+  { id: 'drum-pad', name: 'Drum pad', ig: 'Ci-XfmBgVfS' },
 ]
 
 export const embedUrl = (r: Reel) => r.tt
