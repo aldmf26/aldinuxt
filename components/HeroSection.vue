@@ -142,4 +142,5 @@ useScrollFx(root, ({ gsap }) => {
   .meta { grid-template-columns: 1fr 1fr; }
   .meta div:first-child { grid-column: 1 / -1; }
 }
+@media (min-width: 760px) { .name { font-size: clamp(3rem, 18.5cqi, 15rem); } }
 </style>

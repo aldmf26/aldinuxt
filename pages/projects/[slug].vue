@@ -89,10 +89,13 @@
 import { logoSize } from '~/data/logo-size'
 import { projects } from '~/data/project'
 import { projectsData } from '~/data/project-detail'
-import { FIRST_YEAR } from '~/data/timeline'
+import { BARS, FIRST_YEAR } from '~/data/timeline'
 import { effects } from '~/data/effects'
 
 const route = useRoute()
+// the header playhead sits on this project's year, like its clip on the timeline
+const { progress } = usePlayhead()
+onMounted(() => { if (project.value) progress.value = (Number(project.value.year) - FIRST_YEAR + 0.5) / BARS })
 const localePath = useLocalePath()
 const { t, te, tm, rt } = useI18n()
 
@@ -157,7 +160,7 @@ useScrollFx(shots, ({ gsap }) => {
   figs.forEach((fig, i) => {
     gsap.from(fig, { rotationX: -14, yPercent: 12, transformPerspective: 1400, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'top 55%', scrub: true } })
     const nextFig = figs[i + 1]
-    if (nextFig) gsap.to(fig, { scale: 0.92, opacity: 0.35, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: nextFig, start: 'top 85%', end: 'top 30%', scrub: true } })
+    if (nextFig) gsap.to(fig, { scale: 0.92, '--dim': 0.7, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: nextFig, start: 'top 85%', end: 'top 30%', scrub: true } })
   })
 })
 
@@ -251,7 +254,8 @@ h1 { font-size: clamp(2.6rem, 0.6rem + 9vw, 13.5rem); margin-left: -0.05em; over
 .shots:not(:has(figure)) { display: none; }
 /* a deck of cards: each screenshot sticks a little lower than the last, so the stack's edges show */
 .shots { display: grid; gap: 14vh; padding-bottom: clamp(64px, 10vh, 120px); }
-.shots figure { position: sticky; top: calc(var(--bar-h) + 20px + var(--i) * 14px); padding-bottom: 12px; background: var(--bg-primary); will-change: transform, opacity; }
+.shots figure { position: sticky; top: calc(var(--bar-h) + 20px + var(--i) * 14px); padding-bottom: 12px; background: var(--bg-primary); justify-self: center; width: fit-content; max-width: 100%; will-change: transform; }
+.shots figure::after { content: ''; position: absolute; inset: 0 0 12px; background: var(--bg-primary); opacity: var(--dim, 0); pointer-events: none; }
 .shots img {
   display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100svh - var(--bar-h) - 150px);
   border-radius: var(--clip-r); border: 1px solid var(--line);

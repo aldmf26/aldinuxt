@@ -34,7 +34,7 @@ export const cv: Record<CvLang, Cv> = {
     contact: contact('Lokasi', 'Website'),
     headings: { summary: 'Ringkasan', experience: 'Pengalaman', education: 'Pendidikan', projects: 'Proyek', skills: 'Keahlian' },
     summary:
-      'Web Developer dengan keahlian pengembangan website menggunakan WordPress, CodeIgniter, dan Laravel, serta pengelolaan database seperti MySQL dan Elasticsearch. Berpengalaman mendesain sistem informasi untuk berbagai industri, termasuk restoran, peternakan, pelayaran, dan ekspor sarang burung walet. Mahir dalam pengaturan jaringan menggunakan Mikrotik, instalasi internet (termasuk fiber optik dan Starlink), dan administrasi sistem. Sebagai Music Producer, terampil menciptakan musik elektronik menggunakan FL Studio, bermain piano, dan drumpad.',
+      'Saya web developer yang membuat aplikasi untuk usaha kecil: kasir, pembukuan, sampai sistem untuk restoran, peternakan, dan ekspor sarang burung walet. Saya memakai Laravel, Nuxt, dan MySQL, dan juga mengurus jaringan serta server, dari Mikrotik sampai internet fiber dan Starlink. Di luar kerja, saya bikin beat trap dan rap di FL Studio, dan beberapa lagunya dipakai artis lokal.',
     jobs: [
       {
         org: 'PT Agrika Gatya Arum',
@@ -95,7 +95,7 @@ export const cv: Record<CvLang, Cv> = {
     contact: contact('Location', 'Website'),
     headings: { summary: 'Summary', experience: 'Experience', education: 'Education', projects: 'Projects', skills: 'Skills' },
     summary:
-      'Web Developer skilled in building websites with WordPress, CodeIgniter and Laravel, and in managing databases such as MySQL and Elasticsearch. Experienced in designing information systems for several industries, including restaurants, livestock farming, shipping and edible bird\'s nest export. Proficient in network setup with Mikrotik, internet installation (including fiber optic and Starlink) and system administration. As a Music Producer, creates electronic music in FL Studio and plays piano and drum pads.',
+      'I am a web developer who builds apps for small businesses: point of sale, bookkeeping, and systems for restaurants, livestock farms, and edible bird\'s nest exporters. I work with Laravel, Nuxt and MySQL, and I also run networks and servers, from Mikrotik to fiber and Starlink internet. Outside work, I make trap and rap beats in FL Studio, and some of my tracks are used by local artists.',
     jobs: [
       {
         org: 'PT Agrika Gatya Arum',

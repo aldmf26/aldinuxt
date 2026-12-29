@@ -64,6 +64,9 @@
 <script setup lang="ts">
 import { cv, cvPdf, type CvLang } from '~/data/cv'
 
+// the CV is the end of the timeline: the header shows the last bar
+usePlayhead().progress.value = 0.999
+
 const { locale, t } = useI18n()
 const localePath = useLocalePath()
 const lang = computed(() => (locale.value === 'en' ? 'en' : 'id') as CvLang)
