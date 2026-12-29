@@ -1,8 +1,12 @@
 /* Aldi Fahrizaldi — "Playlist" system. Colour tokens live in themes.css; see DESIGN.md. */
+/* fonts are self-hosted (no Google request before first paint): Archivo with the wdth axis, Martian Mono */
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource/martian-mono/400.css';
+@import '@fontsource/martian-mono/500.css';
 
 :root {
-  --font-display: 'Archivo', system-ui, sans-serif;
-  --font-body: 'Archivo', system-ui, sans-serif;
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
+  --font-body: 'Archivo Variable', system-ui, sans-serif;
   --font-mono: 'Martian Mono', ui-monospace, Consolas, monospace;
 
   /* fluid scale: big jumps between display and text */

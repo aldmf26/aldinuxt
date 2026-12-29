@@ -56,9 +56,6 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'id' }, // default locale; pages with a locale head and the 404 (error.vue) override it
       link: [
         { rel: 'icon', href: '/favicon-64.png', type: 'image/png' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Martian+Mono:wght@400;500&display=swap' },
       ],
       script: [
         // paint the saved side + accent before first render so the page never flashes the wrong theme
