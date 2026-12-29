@@ -29,7 +29,7 @@
           <a class="link" href="https://www.tiktok.com/@untabeat" target="_blank" rel="noopener">TikTok</a>
         </div>
         <div class="screen">
-          <img :src="cover(active)" alt="" loading="lazy">
+          <img :src="cover(active)" :width="dims[active.id]?.[0]" :height="dims[active.id]?.[1]" alt="" loading="lazy">
           <div class="idle">
             <p class="idle-name display">{{ nameOf(active) }}</p>
             <p>{{ $t(`reels.items.${active.id}.role`) }}</p>
@@ -72,6 +72,8 @@ const head = ref<HTMLElement>()
 useScrollFx(head, fx => maskReveal(fx, 'h2'))
 
 const cover = (r: Reel) => `/reels/${r.id}.webp`
+// intrinsic size of each cover, so the browser reserves its box before the image lands (no CLS)
+const dims: Record<string, [number, number]> = { 'dari-mulut': [540, 960], 'drum-pad': [560, 700], 'hybrid-trap': [560, 316], 'mc-rum': [560, 996], 'rambut-nenek': [360, 448], 'south-gun': [560, 996] }
 const nameOf = (r: Reel) => r.name ?? t(`reels.items.${r.id}.name`)
 
 const cur = ref(0)
