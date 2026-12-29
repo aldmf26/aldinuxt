@@ -124,7 +124,7 @@ useScrollFx(root, ({ gsap }) => {
 .meta dd { font-weight: 600; }
 .meta .latest { margin-top: 6px; font-weight: 500; }
 .latest a, .latest button {
-  display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
   font: inherit; color: var(--accent-text); text-decoration: none;
 }
 /* hover: the link fills with the accent from the left, like the buttons */

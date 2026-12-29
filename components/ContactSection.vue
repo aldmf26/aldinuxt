@@ -106,7 +106,7 @@ const SOCIAL = [
 }
 .send:disabled { opacity: 0.35; cursor: default; }
 .mail {
-  justify-self: start; font-size: var(--t-xs); color: var(--text-secondary); padding: 2px 4px; margin: -2px -4px;
+  justify-self: start; font-size: var(--t-xs); color: var(--text-secondary); padding: 3px 4px; margin: -3px -4px;
   background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 0% 100%;
   transition: background-size 0.45s var(--ease), color 0.3s var(--ease);
 }
