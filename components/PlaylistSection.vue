@@ -204,7 +204,7 @@ const beat = `${(60 / BPM).toFixed(3)}s`
   opacity: 0; translate: 0 4px; transition: opacity 0.2s, translate 0.2s var(--ease); pointer-events: none;
 }
 .clip.narrow:last-child span { left: auto; right: 0; }
-.clip.narrow:hover span, .clip.narrow:focus-within span, .clip.narrow.live span { opacity: 1; translate: 0 0; }
+.clip.narrow:hover span, .clip.narrow:focus-within span { opacity: 1; translate: 0 0; } /* not while live: the tag sat on the ruler years and the playhead; the now panel names it */
 .now-name.soon { color: var(--text-secondary); }
 .now-name small { font: 400 var(--t-xs)/1 var(--font-mono); letter-spacing: 0; vertical-align: middle; }
 .clip.live { animation: pulse v-bind(beat) ease-out infinite; } /* idle: the live clip breathes on the beat */

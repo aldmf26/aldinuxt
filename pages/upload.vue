@@ -277,7 +277,7 @@ const handleUpload = async () => {
 }
 
 useHead({
-  title: 'Upload Sound Lab — Aldi Fahrizaldi',
+  title: 'Upload Sound Lab — FahrizAldi',
   meta: [
     { name: 'robots', content: 'noindex, nofollow' }
   ]

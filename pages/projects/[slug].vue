@@ -165,10 +165,10 @@ useScrollFx(shots, ({ gsap }) => {
 })
 
 useHead({
-  title: project.value ? `${project.value.title} · Aldi Fahrizaldi` : 'Project Not Found',
+  title: project.value ? `${project.value.title} · FahrizAldi` : 'Project Not Found',
   meta: [
     // 50 to 160 characters for search snippets; the visible lede stays as written
-    { name: 'description', content: project.value ? `${localized('subtitle').replace(/\.$/, '')}. Web app by Aldi Fahrizaldi, ${project.value.year}.` : '' },
+    { name: 'description', content: project.value ? `${localized('subtitle').replace(/\.$/, '')}. Web app by FahrizAldi, ${project.value.year}.` : '' },
   ],
 })
 

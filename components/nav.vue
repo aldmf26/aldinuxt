@@ -1,7 +1,7 @@
 <template>
   <!-- Transport bar: name, where the playhead is, the few places to go, theme and language -->
   <nav class="transport" :class="{ away }" :aria-label="$t('nav.label')">
-    <NuxtLink :to="localePath('/')" class="brand">ALDMF<span class="sr-only"> Aldi Fahrizaldi</span></NuxtLink>
+    <NuxtLink :to="localePath('/')" class="brand">ALDMF<span class="sr-only"> FahrizAldi</span></NuxtLink>
 
     <p class="readout num" aria-hidden="true">
       <span class="bpm">{{ BPM }} BPM</span>

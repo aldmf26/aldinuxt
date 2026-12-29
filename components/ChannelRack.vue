@@ -81,5 +81,5 @@ function step(d: number) {
 .tab[aria-selected='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .tab[aria-selected='true']::before { display: none; }
 .panel { min-height: 420px; display: grid; }
-.loading { color: var(--text-secondary); padding: 40px 0; }
+.loading { color: var(--text-secondary); min-height: clamp(260px, 70vw, 420px); display: grid; place-items: center; border: 1px dashed var(--line); border-radius: var(--clip-r); font: 500 var(--t-xs)/1 var(--font-mono); } /* holds the device's height while three.js loads: no blank band */
 </style>

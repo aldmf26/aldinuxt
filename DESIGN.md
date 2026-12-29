@@ -162,7 +162,7 @@ issues, visible focus everywhere, reduced-motion path fully readable, fresh crit
 ## 6. Assumptions / open items (owner to confirm)
 1. Bar years per project (I'll take them from `data/project.ts`; missing years marked `placeholder`).
 2. BPM in the transport = BPM of the newest beat from the beats API (falls back to 140).
-3. Display name: "Aldi Fahrizaldi" on site, "Muhammad Fahrizaldi" on the CV.
+3. Display name: "FahrizAldi" on site (Aldi is the nickname), "Muhammad Fahrizaldi" on the CV.
 4. Genres to show on the BEATS track: rap, trap, hybrid trap, remix (no others unless told).
 
 ## 7. Build notes (after QA)

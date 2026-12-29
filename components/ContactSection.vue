@@ -31,7 +31,7 @@
         <ul class="social">
           <li v-for="s in SOCIAL" :key="s.url"><a :href="s.url" target="_blank" rel="noopener">{{ s.label }}</a></li>
         </ul>
-        <p class="small">© {{ year }} Aldi Fahrizaldi · Banjarmasin · {{ $t('contact.colophon') }}</p>
+        <p class="small">© {{ year }} FahrizAldi · Banjarmasin · {{ $t('contact.colophon') }}</p>
       </div>
     </div>
   </footer>

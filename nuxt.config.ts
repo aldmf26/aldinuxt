@@ -39,14 +39,14 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Aldi Fahrizaldi - Web Developer & Music Producer',
+      title: 'FahrizAldi - Web Developer & Music Producer',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'Web developer (Nuxt, Laravel, Tailwind) and music producer (FL Studio) based in Banjarmasin, Indonesia. Building web apps and producing beats.' },
         { name: 'theme-color', content: '#0f0c09' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { property: 'og:title', content: 'Aldi Fahrizaldi - Web Developer x Music Producer' },
+        { property: 'og:title', content: 'FahrizAldi - Web Developer x Music Producer' },
         { property: 'og:description', content: 'Web apps for small businesses and trap beats, from Banjarmasin.' },
         { property: 'og:type', content: 'website' },
         { property: 'og:image', content: 'https://aldimf.vercel.app/og.png' },
