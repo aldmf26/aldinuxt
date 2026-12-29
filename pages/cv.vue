@@ -86,7 +86,7 @@ h2::before { content: counter(bar, decimal-leading-zero) ' · '; font: 500 var(-
 @media (min-width: 960px) {
   .cv { max-width: 1040px; display: grid; grid-template-columns: 280px 1fr; gap: 0 64px; align-items: start; }
   .cv-top { position: sticky; top: calc(var(--bar-h) + 32px); border-bottom: 0; padding-bottom: 0; }
-  .cv-top .cv-name { font-size: clamp(2.2rem, 3.4vw, 3rem); }
+  .cv-top .cv-name { font-size: clamp(2.2rem, 2.8vw, 2.5rem); } /* Muhammad stays inside the 280px column */
 }
 .cv-top { display: grid; gap: 14px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
 .cv-name { font-size: var(--t-xl); }
