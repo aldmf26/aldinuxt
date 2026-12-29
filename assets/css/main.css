@@ -181,3 +181,8 @@ img { max-width: 100%; display: block; }
   }
 }
 
+
+/* phones: ambient loops (beat pulses, meters, the count-in) play once and rest, so scrolling keeps its frame budget (PRODUCT.md: light on phones) */
+@media (hover: none) and (pointer: coarse) {
+  *, *::before, *::after { animation-iteration-count: 1 !important; }
+}
