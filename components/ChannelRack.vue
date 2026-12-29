@@ -7,7 +7,7 @@
 
     <div class="tabs" role="tablist" :aria-label="$t('rack.title')">
       <button
-        v-for="t in visibleTabs"
+        v-for="t in TABS"
         :id="`tab-${t}`"
         :key="t"
         type="button"
@@ -50,17 +50,16 @@ onMounted(() => {
 type Tab = (typeof TABS)[number]
 
 const { side } = useSide()
-const touch = ref(false)
-// phones skip the 3D keyboard: three.js drops to 20-30 fps there, and typing needs a real keyboard anyway
-const visibleTabs = computed(() => (touch.value ? ['pads'] : TABS))
 const tab = ref<Tab>(side.value === 'producer' ? 'pads' : 'keys')
 // soloing a track in the playlist swaps the instrument: CODE → typing keyboard, BEATS → pads
-watch(side, s => { tab.value = s === 'producer' || touch.value ? 'pads' : 'keys' })
-onMounted(() => { touch.value = matchMedia('(pointer: coarse)').matches; if (touch.value) tab.value = 'pads' })
+watch(side, s => { tab.value = s === 'producer' ? 'pads' : 'keys' })
+
+const touch = ref(false)
+onMounted(() => { touch.value = matchMedia('(pointer: coarse)').matches })
 
 function step(d: number) {
-  const list = visibleTabs.value
-  tab.value = list[(list.indexOf(tab.value) + d + list.length) % list.length]
+  const i = (TABS.indexOf(tab.value) + d + TABS.length) % TABS.length
+  tab.value = TABS[i]
   nextTick(() => document.getElementById(`tab-${tab.value}`)?.focus())
 }
 </script>
